@@ -1,0 +1,332 @@
+{
+  "_meta": {
+    "generado": "2026-07-02T23:48:25.521Z",
+    "descripcion": "Media curada y optimizada para el Landing CV de Paul Manilla. Videos: MP4 H.264 muted faststart, max 1080px lado largo, CRF 24. Imagenes: max 1600px. Posters JPG del segundo 1.",
+    "totalArchivos": 51,
+    "totalMB": 117.07
+  },
+  "paul": [
+    {
+      "archivo": "headshot.jpg",
+      "tipoOriginal": "png",
+      "mb": 0.07,
+      "ok": true
+    },
+    {
+      "archivo": "hero-caminando.jpg",
+      "tipoOriginal": "jpg (copia, ya ligero)",
+      "mb": 0.1,
+      "ok": true
+    },
+    {
+      "archivo": "oficina.jpg",
+      "tipoOriginal": "png",
+      "mb": 0.14,
+      "ok": true
+    },
+    {
+      "archivo": "retrato.jpg",
+      "tipoOriginal": "png",
+      "mb": 0.13,
+      "ok": true
+    },
+    {
+      "archivo": "ventanal.jpg",
+      "tipoOriginal": "png",
+      "mb": 0.15,
+      "ok": true
+    }
+  ],
+  "web": [
+    {
+      "archivo": "paul-video.jpg",
+      "tipoOriginal": "mp4 (frame/poster)",
+      "mb": 0.07,
+      "ok": true
+    },
+    {
+      "archivo": "paul-video.mp4",
+      "tipoOriginal": "mp4",
+      "mb": 3.08,
+      "ok": true
+    }
+  ],
+  "tlaltipac": [
+    {
+      "archivo": "app-tour.jpg",
+      "tipoOriginal": "mp4 (frame/poster)",
+      "mb": 0.05,
+      "ok": true
+    },
+    {
+      "archivo": "app-tour.mp4",
+      "tipoOriginal": "mp4",
+      "mb": 1.55,
+      "ok": true
+    },
+    {
+      "archivo": "arte-mictlantecuhtli.jpg",
+      "tipoOriginal": "png",
+      "mb": 0.52,
+      "ok": true
+    },
+    {
+      "archivo": "hero-4k.jpg",
+      "tipoOriginal": "mp4 (frame/poster)",
+      "mb": 0.21,
+      "ok": true
+    },
+    {
+      "archivo": "hero-4k.mp4",
+      "tipoOriginal": "mp4 (4K 2160x3840 -> 1080)",
+      "mb": 5.98,
+      "ok": true
+    },
+    {
+      "archivo": "loop-mictlantecuhtli.mp4",
+      "tipoOriginal": "mp4",
+      "mb": 1.22,
+      "ok": true
+    },
+    {
+      "archivo": "loop-tlaloc.mp4",
+      "tipoOriginal": "mp4",
+      "mb": 1.45,
+      "ok": true
+    },
+    {
+      "archivo": "promo-tlaloc.jpg",
+      "tipoOriginal": "mp4 (frame/poster)",
+      "mb": 0.01,
+      "ok": true
+    },
+    {
+      "archivo": "promo-tlaloc.mp4",
+      "tipoOriginal": "mp4",
+      "mb": 1.9,
+      "ok": true
+    }
+  ],
+  "chuen": [
+    {
+      "archivo": "hero.jpg",
+      "tipoOriginal": "mp4 (frame/poster)",
+      "mb": 0.16,
+      "ok": true
+    },
+    {
+      "archivo": "hero.mp4",
+      "tipoOriginal": "mp4",
+      "mb": 9.17,
+      "ok": true
+    },
+    {
+      "archivo": "lipsync.jpg",
+      "tipoOriginal": "mp4 (frame/poster)",
+      "mb": 0.05,
+      "ok": true
+    },
+    {
+      "archivo": "lipsync.mp4",
+      "tipoOriginal": "mp4",
+      "mb": 1.87,
+      "ok": true
+    },
+    {
+      "archivo": "presentacion.jpg",
+      "tipoOriginal": "mp4 (frame/poster)",
+      "mb": 0.03,
+      "ok": true
+    },
+    {
+      "archivo": "presentacion.mp4",
+      "tipoOriginal": "mp4",
+      "mb": 4.48,
+      "ok": true
+    }
+  ],
+  "ombu": [
+    {
+      "archivo": "hero-school.jpg",
+      "tipoOriginal": "mp4 (frame/poster)",
+      "mb": 0.06,
+      "ok": true
+    },
+    {
+      "archivo": "hero-school.mp4",
+      "tipoOriginal": "mp4",
+      "mb": 37.67,
+      "ok": true
+    },
+    {
+      "archivo": "logo.png",
+      "tipoOriginal": "png (transparente, copia)",
+      "mb": 0.08,
+      "ok": true
+    },
+    {
+      "archivo": "personaje-aru.mp4",
+      "tipoOriginal": "mp4",
+      "mb": 20.89,
+      "ok": true
+    },
+    {
+      "archivo": "personaje-ombu.jpg",
+      "tipoOriginal": "mp4 (frame/poster)",
+      "mb": 0.1,
+      "ok": true
+    },
+    {
+      "archivo": "personaje-ombu.mp4",
+      "tipoOriginal": "mp4",
+      "mb": 19.05,
+      "ok": true
+    }
+  ],
+  "kuranderos": [
+    {
+      "archivo": "01-hero.png",
+      "tipoOriginal": "png",
+      "mb": 0.09,
+      "ok": true
+    },
+    {
+      "archivo": "02-journey-1.png",
+      "tipoOriginal": "png",
+      "mb": 0.56,
+      "ok": true
+    },
+    {
+      "archivo": "02-journey-2.png",
+      "tipoOriginal": "png",
+      "mb": 0.45,
+      "ok": true
+    },
+    {
+      "archivo": "02-journey-3.png",
+      "tipoOriginal": "png",
+      "mb": 0.45,
+      "ok": true
+    },
+    {
+      "archivo": "02-journey-4.png",
+      "tipoOriginal": "png",
+      "mb": 0.53,
+      "ok": true
+    },
+    {
+      "archivo": "02-journey-5.png",
+      "tipoOriginal": "png",
+      "mb": 0.48,
+      "ok": true
+    },
+    {
+      "archivo": "02-journey-6.png",
+      "tipoOriginal": "png",
+      "mb": 0.29,
+      "ok": true
+    },
+    {
+      "archivo": "03-tienda.png",
+      "tipoOriginal": "png",
+      "mb": 0.28,
+      "ok": true
+    },
+    {
+      "archivo": "04-footer.png",
+      "tipoOriginal": "png",
+      "mb": 0.09,
+      "ok": true
+    },
+    {
+      "archivo": "04-reveal.png",
+      "tipoOriginal": "png",
+      "mb": 0.55,
+      "ok": true
+    },
+    {
+      "archivo": "05-footer.png",
+      "tipoOriginal": "png",
+      "mb": 0.09,
+      "ok": true
+    },
+    {
+      "archivo": "hero.jpg",
+      "tipoOriginal": "png",
+      "mb": 0.1,
+      "ok": true
+    },
+    {
+      "archivo": "wirikuta.jpg",
+      "tipoOriginal": "mp4 (frame/poster)",
+      "mb": 0.05,
+      "ok": true
+    },
+    {
+      "archivo": "wirikuta.mp4",
+      "tipoOriginal": "mp4",
+      "mb": 0.72,
+      "ok": true
+    }
+  ],
+  "motor": [
+    {
+      "archivo": "costos.jpg",
+      "tipoOriginal": "png",
+      "mb": 0.16,
+      "ok": true
+    },
+    {
+      "archivo": "memoria.jpg",
+      "tipoOriginal": "png",
+      "mb": 0.15,
+      "ok": true
+    },
+    {
+      "archivo": "proyectos.jpg",
+      "tipoOriginal": "png",
+      "mb": 0.25,
+      "ok": true
+    },
+    {
+      "archivo": "resumen.jpg",
+      "tipoOriginal": "png",
+      "mb": 0.17,
+      "ok": true
+    },
+    {
+      "archivo": "roi.jpg",
+      "tipoOriginal": "png",
+      "mb": 0.16,
+      "ok": true
+    },
+    {
+      "archivo": "sueno.jpg",
+      "tipoOriginal": "png",
+      "mb": 0.2,
+      "ok": true
+    }
+  ],
+  "redes": [
+    {
+      "archivo": "aspiracional-vida.jpg",
+      "tipoOriginal": "png",
+      "mb": 0.42,
+      "ok": true
+    },
+    {
+      "archivo": "campana-universidad.jpg",
+      "tipoOriginal": "png",
+      "mb": 0.53,
+      "ok": true
+    }
+  ],
+  "logo": [
+    {
+      "archivo": "paul.png",
+      "tipoOriginal": "png (vector rasterizado, transparente, copia)",
+      "mb": 0.03,
+      "ok": true
+    }
+  ]
+}
