@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { DESTACADOS } from '../data/proyectos';
 import type { ProyectoDestacado } from '../data/proyectos';
 import { Chip, Etiqueta, Marco } from '../lib/ui';
@@ -6,17 +7,22 @@ import { aparecer, enVista } from '../lib/motion';
 
 function Fila({ p, i }: { p: ProyectoDestacado; i: number }) {
   const invertido = i % 2 === 1;
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const parallax = useTransform(scrollYProgress, [0, 1], ['6%', '-6%']);
+
   return (
     <motion.article
+      ref={ref}
       variants={aparecer}
       {...enVista}
       className="grid items-center gap-8 md:grid-cols-2 md:gap-14"
     >
-      {/* Media */}
+      {/* Media con parallax sutil */}
       <div className={invertido ? 'md:order-2' : ''}>
-        <div className={p.vertical ? 'mx-auto max-w-[300px]' : ''}>
+        <motion.div style={{ y: parallax }} className={p.vertical ? 'mx-auto max-w-[300px]' : ''}>
           <Marco media={p.media} vertical={p.vertical} />
-        </div>
+        </motion.div>
       </div>
 
       {/* Texto */}
