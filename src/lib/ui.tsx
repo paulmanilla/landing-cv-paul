@@ -2,7 +2,58 @@ import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { linkWhatsApp } from './motion';
-import type { Media } from '../data/proyectos';
+import type { Media, Mockup } from '../data/proyectos';
+
+/**
+ * Mockup de producto (teléfono o navegador) con una captura real, flotando a la
+ * derecha del panel. Si la imagen aún no existe, se oculta con gracia (onError).
+ */
+export function MockupProducto({ mockup }: { mockup: Mockup }) {
+  const [oculto, setOculto] = useState(false);
+  if (oculto) return null;
+
+  if (mockup.tipo === 'telefono') {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+        className="pointer-events-none absolute right-[7vw] top-1/2 z-[6] hidden -translate-y-1/2 lg:block"
+      >
+        <div className="relative aspect-[9/19] h-[70vh] overflow-hidden rounded-[2.4rem] border-[7px] border-[#0f1118] bg-black shadow-[0_50px_120px_-20px_rgba(0,0,0,0.85)]">
+          <img
+            src={mockup.src}
+            alt=""
+            onError={() => setOculto(true)}
+            className="h-full w-full object-cover object-top"
+          />
+          <div className="absolute left-1/2 top-2.5 h-1.5 w-16 -translate-x-1/2 rounded-full bg-black/80" />
+        </div>
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+      className="pointer-events-none absolute right-[5vw] top-1/2 z-[6] hidden w-[46vw] max-w-2xl -translate-y-1/2 lg:block"
+    >
+      <div className="overflow-hidden rounded-xl border border-borde bg-carbon shadow-[0_50px_120px_-20px_rgba(0,0,0,0.85)]">
+        <div className="flex items-center gap-2 border-b border-borde bg-carbon2 px-3 py-2.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+          {mockup.titulo && (
+            <span className="ml-3 rounded bg-tinta px-2.5 py-0.5 text-[10px] text-humo">{mockup.titulo}</span>
+          )}
+        </div>
+        <img src={mockup.src} alt="" onError={() => setOculto(true)} className="block w-full" />
+      </div>
+    </motion.div>
+  );
+}
 
 /** Ícono de WhatsApp. */
 function IconoWA({ clase }: { clase: string }) {

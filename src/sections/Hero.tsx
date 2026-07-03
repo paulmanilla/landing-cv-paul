@@ -2,20 +2,17 @@ import { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 
 /**
- * Hero limpio con scroll-scrubbing, SIEMPRE enfocado en el rostro de Tlaloc:
- *  - Los primeros scrolls reproducen el video (Tlaloc invoca la orbe) sin mover
- *    el encuadre: el foco se queda en la cara todo el tiempo (nada de revelar el
- *    cuerpo).
- *  - "PAUL MANILLA" queda DETRÁS de la cabeza (dos copias sincronizadas del video;
- *    la delantera enmascarada sobre el rostro ocluye el centro del nombre).
- *  - Cuando el video termina, la escena desciende suavemente a la siguiente sección.
+ * Hero limpio con scroll-scrubbing, SIEMPRE enfocado en el rostro de Tlaloc.
+ * El nombre emerge de un PORTAL (línea blanca difuminada al centro, tras la
+ * cabeza): "PAUL" sale hacia la izquierda y "MANILLA" hacia la derecha, dejando
+ * a Tlaloc al centro. Sin máscaras ni degradados sucios. Al terminar el video,
+ * la escena desciende a la siguiente sección.
  */
-const FIN = 0.9; // fracción del scroll en la que termina el video
+const FIN = 0.9;
 
 export default function Hero() {
   const seccionRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLVideoElement>(null);
-  const fgRef = useRef<HTMLVideoElement>(null);
   const objetivo = useRef(0);
 
   const { scrollYProgress } = useScroll({ target: seccionRef, offset: ['start start', 'end end'] });
@@ -24,26 +21,21 @@ export default function Hero() {
   });
 
   useEffect(() => {
-    const bg = bgRef.current;
-    const fg = fgRef.current;
-    if (!bg || !fg) return;
-    const primar = (v: HTMLVideoElement) => v.play().then(() => v.pause()).catch(() => v.pause());
-    bg.addEventListener('loadeddata', () => primar(bg), { once: true });
-    fg.addEventListener('loadeddata', () => primar(fg), { once: true });
+    const v = bgRef.current;
+    if (!v) return;
+    const primar = () => v.play().then(() => v.pause()).catch(() => v.pause());
+    v.addEventListener('loadeddata', primar, { once: true });
     let raf = 0;
     const tick = () => {
-      const dur = bg.duration || fg.duration;
-      if (dur) {
-        const t = Math.min(objetivo.current / FIN, 1); // el video termina en FIN
-        const meta = t * (dur - 0.05);
-        for (const v of [bg, fg]) {
-          const d = meta - v.currentTime;
-          if (Math.abs(d) > 0.008) {
-            try {
-              v.currentTime = v.currentTime + d * 0.2;
-            } catch {
-              /* seek en curso */
-            }
+      if (v.duration) {
+        const t = Math.min(objetivo.current / FIN, 1);
+        const meta = t * (v.duration - 0.05);
+        const d = meta - v.currentTime;
+        if (Math.abs(d) > 0.008) {
+          try {
+            v.currentTime = v.currentTime + d * 0.2;
+          } catch {
+            /* seek en curso */
           }
         }
       }
@@ -53,24 +45,21 @@ export default function Hero() {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  // Encuadre FIJO en el rostro (no se mueve mientras corre el video).
   const objPos = '50% 18%';
-  // Zoom mínimo de asentamiento; al terminar el video, la escena desciende y se atenúa.
   const escala = useTransform(scrollYProgress, [0, FIN, 1], [1.06, 1, 1.02]);
   const descenderY = useTransform(scrollYProgress, [FIN, 1], ['0vh', '9vh']);
-  const overlayOp = useTransform(scrollYProgress, [0, 0.5, FIN, 1], [0.26, 0.13, 0.13, 0.45]);
-  const nombreOp = useTransform(scrollYProgress, [0, 0.24, 0.34], [1, 1, 0]);
-  const nombreY = useTransform(scrollYProgress, [0, 0.5], ['2%', '-4%']);
+  const overlayOp = useTransform(scrollYProgress, [0, 0.5, FIN, 1], [0.24, 0.12, 0.12, 0.42]);
+  const nombreOp = useTransform(scrollYProgress, [0, 0.7, 0.9], [1, 1, 0]);
   const hintOp = useTransform(scrollYProgress, [0, 0.1], [1, 0]);
   const barra = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
-  const mascara = 'radial-gradient(ellipse 23% 34% at 50% 50%, #000 58%, transparent 82%)';
+  const salida = { duration: 1.15, ease: [0.16, 1, 0.3, 1] as const, delay: 0.4 };
 
   return (
     <section id="top" ref={seccionRef} className="relative h-[220vh]">
       <div className="sticky top-0 h-screen overflow-hidden bg-tinta">
         <motion.div style={{ y: descenderY }} className="absolute inset-0">
-          {/* Copia de FONDO */}
+          {/* Video de Tlaloc — foco fijo en el rostro */}
           <motion.video
             ref={bgRef}
             src="media/tlaltipac/hero-scrub.mp4"
@@ -81,32 +70,44 @@ export default function Hero() {
             style={{ scale: escala, objectPosition: objPos }}
             className="absolute inset-0 z-0 h-full w-full object-cover"
           />
-
-          {/* Capa oscura mínima → Tlaloc claro; degradado inferior para el nombre */}
+          {/* Oscurecido mínimo → Tlaloc claro */}
           <motion.div style={{ opacity: overlayOp }} className="absolute inset-0 z-[1] bg-tinta" />
-          <div className="absolute inset-0 z-[1] bg-gradient-to-t from-tinta/60 via-transparent to-transparent" />
 
-          {/* NOMBRE — detrás de la cabeza (una línea; el rostro ocluye el centro) */}
+          {/* NOMBRE que emerge de un portal (línea blanca difuminada al centro) */}
           <motion.div
-            style={{ y: nombreY, opacity: nombreOp }}
+            style={{ opacity: nombreOp }}
             className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center"
           >
-            <h1 className="select-none whitespace-nowrap text-center font-display font-normal leading-none [text-shadow:0_2px_40px_rgba(0,0,0,0.8)]">
-              <span className="text-[12.5vw] tracking-[0.02em] text-marfil sm:text-[11vw]">PAUL </span>
-              <span className="text-[12.5vw] tracking-[0.02em] text-oro sm:text-[11vw]">MANILLA</span>
-            </h1>
+            <div className="relative flex items-center justify-center">
+              {/* Portal */}
+              <motion.div
+                initial={{ scaleY: 0, opacity: 0 }}
+                animate={{ scaleY: [0, 1, 1, 0.85], opacity: [0, 0.9, 0.5, 0] }}
+                transition={{ duration: 1.9, times: [0, 0.22, 0.6, 1], ease: 'easeOut' }}
+                className="absolute left-1/2 top-1/2 h-[44vh] w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white blur-[3px] [box-shadow:0_0_46px_14px_rgba(255,255,255,0.45)]"
+              />
+              {/* PAUL — emerge hacia la izquierda */}
+              <motion.span
+                initial={{ x: '22vw', opacity: 0, filter: 'blur(20px)' }}
+                animate={{ x: 0, opacity: 1, filter: 'blur(0px)' }}
+                transition={salida}
+                className="whitespace-nowrap font-sans text-[8.5vw] font-semibold uppercase tracking-[0.05em] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.5)]"
+              >
+                Paul
+              </motion.span>
+              {/* Hueco central para la cabeza de Tlaloc */}
+              <span className="w-[26vw] shrink-0" aria-hidden />
+              {/* MANILLA — emerge hacia la derecha */}
+              <motion.span
+                initial={{ x: '-22vw', opacity: 0, filter: 'blur(20px)' }}
+                animate={{ x: 0, opacity: 1, filter: 'blur(0px)' }}
+                transition={salida}
+                className="whitespace-nowrap font-sans text-[8.5vw] font-semibold uppercase tracking-[0.05em] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.5)]"
+              >
+                Manilla
+              </motion.span>
+            </div>
           </motion.div>
-
-          {/* Copia DELANTERA enmascarada — el rostro ocluye el nombre */}
-          <motion.video
-            ref={fgRef}
-            src="media/tlaltipac/hero-scrub.mp4"
-            muted
-            playsInline
-            preload="auto"
-            style={{ scale: escala, objectPosition: objPos, WebkitMaskImage: mascara, maskImage: mascara }}
-            className="absolute inset-0 z-[3] h-full w-full object-cover"
-          />
         </motion.div>
 
         {/* Barra de progreso */}

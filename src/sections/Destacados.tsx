@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { DESTACADOS } from '../data/proyectos';
 import type { ProyectoDestacado } from '../data/proyectos';
-import { Chip, Etiqueta } from '../lib/ui';
+import { Chip, Etiqueta, MockupProducto } from '../lib/ui';
 
 const N = DESTACADOS.length;
 
@@ -29,15 +29,24 @@ function Panel({ p, index, activo }: { p: ProyectoDestacado; index: number; acti
           loop
           playsInline
           preload="metadata"
+          style={{ objectPosition: p.media.objPos ?? '50% 50%' }}
           className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (
-        <img src={p.media.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img
+          src={p.media.src}
+          alt=""
+          style={{ objectPosition: p.media.objPos ?? '50% 50%' }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
       )}
 
       {/* Degradados para legibilidad */}
       <div className="absolute inset-0 bg-gradient-to-r from-tinta via-tinta/70 to-tinta/10" />
       <div className="absolute inset-0 bg-gradient-to-t from-tinta/90 via-transparent to-tinta/30" />
+
+      {/* Mockup del producto (si hay captura) */}
+      {p.mockup && <MockupProducto mockup={p.mockup} />}
 
       {/* Número de panel */}
       <div className="absolute right-8 top-24 z-10 font-display text-sm text-humo/60 sm:right-14">

@@ -1,13 +1,21 @@
 /**
- * Proyectos del portafolio. Copy tomado de la voz de Paul
- * (Portafolio Paul\DATOS-PORTAFOLIO.json + CAPACIDADES-IA.md).
- * Media optimizada en public/media/ (ver INDICE-MEDIA.json).
+ * Proyectos del portafolio. Textos BREVES (a la gente no le gusta leer):
+ * tagline punchy + una línea. Media optimizada en public/media/.
  */
 
 export interface Media {
   tipo: 'video' | 'imagen';
   src: string;
   poster?: string;
+  /** object-position del cover (para encuadrar el rostro/sujeto). */
+  objPos?: string;
+}
+
+/** Mockup opcional flotando sobre el fondo (captura real del producto). */
+export interface Mockup {
+  tipo: 'telefono' | 'navegador';
+  src: string;
+  titulo?: string; // barra del navegador
 }
 
 export interface ProyectoDestacado {
@@ -17,8 +25,10 @@ export interface ProyectoDestacado {
   descripcion: string;
   stack: string[];
   media: Media;
-  etiqueta: string; // 'Propio' | 'En producción' | 'Cliente' | …
-  vertical?: boolean; // media 9:16
+  mockup?: Mockup;
+  etiqueta: string;
+  /** enlace externo (web o repo) si es público — el link animado se agrega después. */
+  enlace?: string;
 }
 
 export interface ProyectoGrid {
@@ -35,63 +45,62 @@ export const DESTACADOS: ProyectoDestacado[] = [
   {
     id: 'motor',
     nombre: 'Motor Agéntico',
-    tagline: 'Un tablero local que mide y opera todo mi ecosistema de IA',
-    descripcion:
-      'Dashboard 100% local y solo-lectura que escanea mis transcripts, agentes y memorias: cuánto gasto por modelo, cuánto rinde (ROI real), qué corre ahora mismo y qué mejorar. Incluye "El Sueño", que cada mañana analiza mis últimas 24 h y me deja mejoras accionables.',
-    stack: ['React', 'Vite', 'Node', 'Claude API', 'graphify'],
+    tagline: 'Mide y opera todo mi ecosistema de IA',
+    descripcion: 'Gasto por modelo, ROI real y mejoras cada mañana. 100% local.',
+    stack: ['React', 'Claude API', 'graphify'],
     media: { tipo: 'video', src: `${M}/motor/showcase.mp4`, poster: `${M}/motor/resumen.jpg` },
     etiqueta: 'Propio · nuevo',
   },
   {
     id: 'tlaltipac',
     nombre: 'Tlaltipac',
-    tagline: 'Eliges una deidad mexica, escribes tu intención, la IA compone tu canto',
-    descripcion:
-      'PWA cobrable donde eliges una deidad mexica y la IA te compone un canto medicina personalizado. MVP en producción con Stripe, 354 tests en verde y pipeline audiovisual propio para el universo visual del festival.',
-    stack: ['Next.js', 'Supabase', 'Stripe', 'Suno', 'ffmpeg'],
-    media: { tipo: 'video', src: `${M}/tlaltipac/loop-mictlantecuhtli.mp4`, poster: `${M}/tlaltipac/arte-mictlantecuhtli.jpg` },
+    tagline: 'App de música con IA · deidades mexicas',
+    descripcion: 'Eliges una deidad y la IA compone tu canto.',
+    stack: ['Next.js', 'Stripe', 'Suno'],
+    media: {
+      tipo: 'video',
+      src: `${M}/tlaltipac/loop-mictlantecuhtli.mp4`,
+      poster: `${M}/tlaltipac/arte-mictlantecuhtli.jpg`,
+      objPos: '50% 6%', // mostrar el rostro del personaje
+    },
+    // mockup del home con Xochipilli — se enchufa cuando esté la captura
+    mockup: { tipo: 'telefono', src: `${M}/tlaltipac/app-home.jpg` },
     etiqueta: 'Propio · en producción',
-    vertical: true,
   },
   {
     id: 'chuen',
     nombre: 'Generador Chuen',
-    tagline: 'Reels narrados por un avatar ancestral, end-to-end con IA',
-    descripcion:
-      'SaaS que genera reels cinematográficos narrados por un avatar mexica con voz y lip-sync de IA. Pipeline completo: guion → imagen → video → voz → lip-sync → ensamble, monetizado con Stripe y ledger de créditos.',
-    stack: ['Next.js', 'Higgsfield', 'ElevenLabs', 'Kling', 'Stripe'],
-    media: { tipo: 'video', src: `${M}/chuen/presentacion.mp4`, poster: `${M}/chuen/presentacion.jpg` },
+    tagline: 'Reels narrados por un avatar IA',
+    descripcion: 'Voz y lip-sync de IA, de guion a video.',
+    stack: ['Higgsfield', 'ElevenLabs', 'Kling'],
+    media: { tipo: 'video', src: `${M}/chuen/presentacion.mp4`, poster: `${M}/chuen/presentacion.jpg`, objPos: '50% 20%' },
     etiqueta: 'Pipeline IA end-to-end',
-    vertical: true,
   },
   {
     id: 'ombu',
-    nombre: 'Universo de marca — Ombu School',
-    tagline: 'Marca end-to-end para una escuela: personajes IA, video y web',
-    descripcion:
-      'Universo visual completo para una escuela: cuatro personajes de marca con IA (identidad consistente), video de presentación con voz y lip-sync, sitio web y propuesta SaaS — listos para entregar.',
-    stack: ['Astro', 'Higgsfield', 'ElevenLabs', 'Supabase'],
+    nombre: 'Ombu School',
+    tagline: 'Marca completa para una escuela, con IA',
+    descripcion: 'Personajes, video, web y venta de fiestas con Stripe.',
+    stack: ['Astro', 'Higgsfield', 'Stripe'],
     media: { tipo: 'video', src: `${M}/ombu/personaje-ombu.mp4`, poster: `${M}/ombu/personaje-ombu.jpg` },
+    mockup: { tipo: 'navegador', src: `${M}/ombu/sitio-home.jpg`, titulo: 'ombu.school' },
     etiqueta: 'Cliente',
-    vertical: true,
   },
   {
     id: 'redes',
-    nombre: 'Agente de Redes Sociales',
-    tagline: 'Una fábrica que diseña, renderiza y publica mi feed a diario, sola',
-    descripcion:
-      'Motor que diseña, renderiza y publica el feed de Instagram todos los días en automático: render masivo de creativos, host en Vercel y publicación directa por la Meta Graph API con cron. En producción.',
-    stack: ['Node', 'Puppeteer', 'n8n', 'Meta Graph API', 'ffmpeg'],
+    nombre: 'Agente de Redes',
+    tagline: 'Publica mi Instagram solo, a diario',
+    descripcion: 'Diseña, renderiza y publica el feed en automático.',
+    stack: ['n8n', 'Meta Graph API', 'ffmpeg'],
     media: { tipo: 'imagen', src: `${M}/redes/aspiracional-vida.jpg` },
     etiqueta: 'Propio · en producción',
   },
   {
     id: 'kuranderos',
     nombre: 'Diseño web cinematográfico',
-    tagline: 'Storefronts editoriales dark-luxury que nunca parecen "AI genérico"',
-    descripcion:
-      'Sitios cinematográficos de alta gama con un método propio: calmado, controlado, caro. Dirección de arte, motion con Framer Motion / GSAP y tipografía editorial — de la idea al sitio desplegable.',
-    stack: ['Next.js', 'Framer Motion', 'GSAP', 'Three.js'],
+    tagline: 'Sitios de alta gama que no parecen IA',
+    descripcion: 'Dirección de arte y motion, calmado y caro.',
+    stack: ['Next.js', 'Framer Motion', 'GSAP'],
     media: { tipo: 'imagen', src: `${M}/kuranderos/hero.jpg` },
     etiqueta: 'Propio',
   },
@@ -99,66 +108,44 @@ export const DESTACADOS: ProyectoDestacado[] = [
 
 export const GRID: ProyectoGrid[] = [
   {
-    nombre: 'Agente Contador (Kontly)',
-    tagline: 'Cierre contable de 16 h a 2 h por cliente',
-    descripcion:
-      'Descarga del SAT, clasificación con IA anti-alucinación y pólizas Aspel cuadradas al centavo. 358 tests en verde, corriendo on-premise.',
-    stack: ['Python', 'FastAPI', 'Claude', 'Aspel COI'],
-    etiqueta: 'Cliente',
-  },
-  {
     nombre: 'Agente de CRM (GoHighLevel)',
-    tagline: 'Un agente que opera y segmenta un CRM de seguros real',
-    descripcion:
-      'Claude + MCP (36 herramientas) + REST 2.0 operando GoHighLevel: lecturas y escrituras confirmadas, triage de ~417 conversaciones de WhatsApp y sync con Notion.',
-    stack: ['Claude', 'MCP', 'GHL', 'Notion'],
+    tagline: 'Un agente que opera un CRM real',
+    descripcion: 'Claude + MCP operando GoHighLevel: triage de ~417 chats de WhatsApp.',
+    stack: ['Claude', 'MCP', 'GHL'],
     etiqueta: 'Propio',
   },
   {
     nombre: 'Funnel de seguros',
-    tagline: 'Convierte visitas en cotizaciones automáticas',
-    descripcion:
-      'Sitio + motor de leads que capta por producto (autos, GMM, vida…), empuja al CRM y dispara cotizaciones del portal GNP con bots Playwright — sin API oficial.',
-    stack: ['Next.js', 'Playwright', 'Notion', 'Meta Ads'],
+    tagline: 'Visitas → cotizaciones automáticas',
+    descripcion: 'Landing + bots que cotizan en el portal GNP, sin API.',
+    stack: ['Next.js', 'Playwright', 'Notion'],
     etiqueta: 'Propio · en producción',
   },
   {
     nombre: 'Inventarios con chat IA',
-    tagline: 'SaaS de consignación con cuenta por cobrar en tiempo real',
-    descripcion:
-      'Chat IA con tool-use que registra ventas, consulta saldos y ganancias — acciones reales sobre la cuenta por cobrar, con guardrails anti-alucinación.',
-    stack: ['Next.js', 'Supabase', 'Claude Haiku'],
+    tagline: 'SaaS de consignación en tiempo real',
+    descripcion: 'Chat IA que registra ventas y lleva la cuenta por cobrar.',
+    stack: ['Next.js', 'Supabase', 'Claude'],
     etiqueta: 'Cliente',
   },
   {
+    nombre: 'Ruta de Protección',
+    tagline: 'Endless runner 3D que capta leads',
+    descripcion: 'El escudo es un seguro; jugar enseña la metáfora.',
+    stack: ['Three.js', 'Vite'],
+    etiqueta: 'Propio',
+  },
+  {
     nombre: 'Constructor de Páginas',
-    tagline: 'CMS visual drag-and-drop propio',
-    descripcion:
-      'Arrastra bloques, arma tu página y publícala con un clic. Editor visual (Puck) sobre Astro SSR con persistencia en Supabase y sesiones firmadas.',
+    tagline: 'CMS visual drag-and-drop',
+    descripcion: 'Arrastra bloques y publica con un clic.',
     stack: ['Astro', 'Puck', 'Supabase'],
     etiqueta: 'Propio',
   },
   {
-    nombre: 'Ruta de Protección',
-    tagline: 'Endless runner 3D donde el escudo es un seguro',
-    descripcion:
-      'Un juego 3D a 60 fps que enseña la metáfora del seguro y captura leads a un webhook del CRM. Prototipo jugable con Three.js.',
-    stack: ['Three.js', 'react-three-fiber', 'Vite'],
-    etiqueta: 'Propio',
-  },
-  {
-    nombre: 'Rediseño e-commerce premium',
-    tagline: 'Precios de mayoreo que bajan en vivo según el carrito',
-    descripcion:
-      'Storefront cinematográfico con lógica de negocio no trivial: precios por volumen "all-units" unit-testeados, carrito persistente y PDP editorial.',
-    stack: ['Next.js', 'Zustand', 'Zod', 'Framer Motion'],
-    etiqueta: 'Cliente',
-  },
-  {
     nombre: 'graphify',
-    tagline: 'Grafos de conocimiento de una operación completa',
-    descripcion:
-      'Convierto código y notas en grafos navegables: god nodes, comunidades e hiperaristas que reconstruyen pipelines reales. Mapeé ~12 agentes y un build de 2 577 archivos solo con AST, sin costo de LLM.',
+    tagline: 'Grafos de conocimiento de una operación',
+    descripcion: 'Código y notas en grafos navegables, sin costo de LLM.',
     stack: ['Embeddings', 'MCP', 'AST'],
     etiqueta: 'Propio',
   },
