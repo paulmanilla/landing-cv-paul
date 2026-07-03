@@ -1,151 +1,137 @@
 import { useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
-import { BotonWA } from '../lib/ui';
+import { motion, useScroll, useTransform, useMotionValueEvent, useMotionTemplate } from 'framer-motion';
 
 /**
- * Hero cinematográfico con scroll-scrubbing:
- * el video de Tlaloc avanza (invoca la orbe de agua) conforme haces scroll.
- * La sección mide 300vh; su interior es sticky y el currentTime del video
- * se ata al progreso del scroll con un lerp (rAF) para que sea suave.
+ * Hero limpio y cinematográfico (scroll-scrubbed):
+ *  1) Arranca cerrado en la cabeza de Tlaloc; "PAUL MANILLA" queda DETRÁS de la
+ *     cabeza (dos copias sincronizadas del video: la de fondo lleva el nombre
+ *     encima, la delantera enmascarada sobre la cabeza lo ocluye).
+ *  2) Al scrollear, la toma "baja" (object-position) revelando el cuerpo completo.
+ *  3) Al final, el video se encoge en forma de card y sube hacia la siguiente página.
+ *  Sin más textos. Overlay mínimo para que Tlaloc se vea claro.
  */
 export default function Hero() {
   const seccionRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const bgRef = useRef<HTMLVideoElement>(null);
+  const fgRef = useRef<HTMLVideoElement>(null);
   const objetivo = useRef(0);
 
   const { scrollYProgress } = useScroll({
     target: seccionRef,
     offset: ['start start', 'end end'],
   });
-
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
     objetivo.current = v;
   });
 
+  // Scrub: ambas copias siguen el scroll (mismo currentTime) con lerp.
   useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    // Primar el render de frames y luego pausar para controlar por currentTime.
-    const primar = () => {
-      vid.play().then(() => vid.pause()).catch(() => vid.pause());
-    };
-    vid.addEventListener('loadeddata', primar, { once: true });
-
+    const bg = bgRef.current;
+    const fg = fgRef.current;
+    if (!bg || !fg) return;
+    const primar = (v: HTMLVideoElement) => v.play().then(() => v.pause()).catch(() => v.pause());
+    bg.addEventListener('loadeddata', () => primar(bg), { once: true });
+    fg.addEventListener('loadeddata', () => primar(fg), { once: true });
     let raf = 0;
     const tick = () => {
-      if (vid.duration) {
-        const meta = Math.min(objetivo.current, 0.999) * vid.duration;
-        const actual = vid.currentTime;
-        const delta = meta - actual;
-        if (Math.abs(delta) > 0.008) {
-          try {
-            vid.currentTime = actual + delta * 0.18; // lerp → scrub fluido
-          } catch {
-            /* seek en curso */
+      const dur = bg.duration || fg.duration;
+      if (dur) {
+        const meta = Math.min(objetivo.current, 0.999) * dur;
+        for (const v of [bg, fg]) {
+          const d = meta - v.currentTime;
+          if (Math.abs(d) > 0.008) {
+            try {
+              v.currentTime = v.currentTime + d * 0.2;
+            } catch {
+              /* seek en curso */
+            }
           }
         }
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(raf);
-      vid.removeEventListener('loadeddata', primar);
-    };
+    return () => cancelAnimationFrame(raf);
   }, []);
 
-  // Coreografía del contenido según el progreso del scroll.
-  const textoY = useTransform(scrollYProgress, [0, 0.5], ['0%', '-45%']);
-  const textoOp = useTransform(scrollYProgress, [0, 0.32, 0.46], [1, 1, 0]);
-  const overlayOp = useTransform(scrollYProgress, [0, 0.55], [0.82, 0.42]);
-  const escala = useTransform(scrollYProgress, [0, 1], [1.12, 1]);
-  const hintOp = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
-  const revelarOp = useTransform(scrollYProgress, [0.62, 0.82, 0.97], [0, 1, 1]);
-  const revelarY = useTransform(scrollYProgress, [0.62, 0.82], [30, 0]);
+  // Coreografía por progreso de scroll (p 0→1).
+  const posY = useTransform(scrollYProgress, [0, 0.5, 1], ['15%', '62%', '62%']); // baja la toma → cuerpo
+  const objPos = useMotionTemplate`50% ${posY}`;
+  const escala = useTransform(scrollYProgress, [0, 0.5, 0.62, 1], [1.08, 1, 1, 0.5]); // encoge en card
+  const y = useTransform(scrollYProgress, [0, 0.62, 1], ['0vh', '0vh', '-15vh']); // sube
+  const radio = useTransform(scrollYProgress, [0, 0.6, 0.82], ['0px', '0px', '24px']);
+  const sombra = useTransform(scrollYProgress, [0.6, 0.82], [0, 1]);
+  const overlayOp = useTransform(scrollYProgress, [0, 0.5], [0.28, 0.14]); // capa mínima → Tlaloc claro
+  const nombreOp = useTransform(scrollYProgress, [0, 0.24, 0.36], [1, 1, 0]);
+  const nombreY = useTransform(scrollYProgress, [0, 0.5], ['2%', '-4%']);
+  const hintOp = useTransform(scrollYProgress, [0, 0.1], [1, 0]);
   const barra = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
+  // Máscara sobre el rostro: ocluye el CENTRO del nombre en una sola línea.
+  const mascara = 'radial-gradient(ellipse 23% 34% at 50% 50%, #000 58%, transparent 82%)';
+
   return (
-    <section id="top" ref={seccionRef} className="relative h-[300vh]">
-      <div className="sticky top-0 h-screen overflow-hidden bg-tinta">
-        {/* Video Tlaloc — scrubbeado por scroll */}
-        <motion.video
-          ref={videoRef}
-          src="media/tlaltipac/hero-scrub.mp4"
-          poster="media/tlaltipac/hero-scrub.jpg"
-          muted
-          playsInline
-          preload="auto"
-          style={{ scale: escala }}
-          className="absolute inset-0 h-full w-full object-cover object-[58%_22%]"
-        />
+    <section id="top" ref={seccionRef} className="relative h-[240vh]">
+      <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden bg-tinta">
+        <motion.div
+          style={{ scale: escala, y, borderRadius: radio }}
+          className="relative h-full w-full overflow-hidden"
+        >
+          {/* Copia de FONDO */}
+          <motion.video
+            ref={bgRef}
+            src="media/tlaltipac/hero-scrub.mp4"
+            poster="media/tlaltipac/hero-scrub.jpg"
+            muted
+            playsInline
+            preload="auto"
+            style={{ objectPosition: objPos }}
+            className="absolute inset-0 z-0 h-full w-full object-cover"
+          />
 
-        {/* Overlays de legibilidad (se aclaran al avanzar) */}
-        <motion.div style={{ opacity: overlayOp }} className="absolute inset-0 bg-tinta" />
-        <div className="absolute inset-0 bg-gradient-to-r from-tinta via-tinta/55 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-tinta via-transparent to-tinta/50" />
+          {/* Capa oscura mínima + degradado inferior para el nombre */}
+          <motion.div style={{ opacity: overlayOp }} className="absolute inset-0 z-[1] bg-tinta" />
+          <div className="absolute inset-0 z-[1] bg-gradient-to-t from-tinta/70 via-transparent to-transparent" />
 
-        {/* Barra de progreso sutil */}
-        <div className="absolute inset-x-0 top-0 z-20 h-0.5 bg-borde/40">
-          <motion.div style={{ width: barra }} className="h-full bg-oro" />
-        </div>
-
-        {/* Contenido principal */}
-        <div className="contenedor absolute inset-0 z-10 flex items-center">
-          <motion.div style={{ y: textoY, opacity: textoOp }} className="max-w-2xl">
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="kicker mb-5"
-            >
-              Paul Manilla · Constructor de IA
-            </motion.p>
-            <motion.h1
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-[40px] font-normal leading-[1.05] text-marfil sm:text-6xl md:text-[68px]"
-            >
-              Construyo sistemas de IA que{' '}
-              <span className="italic text-oro">operan negocios reales</span>, no demos.
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.35 }}
-              className="mt-6 max-w-xl text-lg leading-relaxed text-humo"
-            >
-              De la idea al producto en producción: agentes que controlan un CRM, apps SaaS con cobro
-              y pipelines audiovisuales que se publican solos.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.5 }}
-              className="mt-9 flex flex-wrap items-center gap-4"
-            >
-              <BotonWA etiqueta="Hablemos de tu proyecto" grande />
-              <a href="#proyectos" className="text-sm text-humo underline decoration-borde underline-offset-4 transition-colors hover:text-marfil">
-                Ver proyectos
-              </a>
-            </motion.div>
+          {/* NOMBRE — detrás de la cabeza */}
+          <motion.div
+            style={{ y: nombreY, opacity: nombreOp }}
+            className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center"
+          >
+            <h1 className="select-none whitespace-nowrap text-center font-display font-normal leading-none [text-shadow:0_2px_40px_rgba(0,0,0,0.8)]">
+              <span className="text-[12.5vw] tracking-[0.02em] text-marfil sm:text-[11vw]">PAUL </span>
+              <span className="text-[12.5vw] tracking-[0.02em] text-oro sm:text-[11vw]">MANILLA</span>
+            </h1>
           </motion.div>
-        </div>
 
-        {/* Payoff al completar el scrub */}
-        <motion.div style={{ opacity: revelarOp, y: revelarY }} className="absolute inset-x-0 bottom-28 z-10 text-center">
-          <p className="font-display text-2xl italic text-oro sm:text-3xl">Del mito al producto.</p>
-          <p className="mx-auto mt-2 max-w-xs text-xs uppercase tracking-widest2 text-humo/70">
-            Tlaloc · universo Tlaltipac
-          </p>
+          {/* Copia DELANTERA enmascarada — la cabeza ocluye el nombre */}
+          <motion.video
+            ref={fgRef}
+            src="media/tlaltipac/hero-scrub.mp4"
+            muted
+            playsInline
+            preload="auto"
+            style={{ objectPosition: objPos, WebkitMaskImage: mascara, maskImage: mascara }}
+            className="absolute inset-0 z-[3] h-full w-full object-cover"
+          />
+
+          {/* Sombra/borde de card cuando se encoge */}
+          <motion.div
+            style={{ opacity: sombra, borderRadius: radio }}
+            className="pointer-events-none absolute inset-0 z-[4] ring-1 ring-white/10 [box-shadow:0_40px_120px_-20px_rgba(0,0,0,0.9)]"
+          />
         </motion.div>
 
-        {/* Indicador de scroll */}
-        <motion.div style={{ opacity: hintOp }} className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-center">
-          <div className="mx-auto h-9 w-5 rounded-full border border-humo/30 p-1">
-            <div className="mx-auto h-2 w-0.5 animate-bounce rounded-full bg-humo/60" />
+        {/* Barra de progreso */}
+        <div className="absolute inset-x-0 top-0 z-20 h-0.5 bg-borde/30">
+          <motion.div style={{ width: barra }} className="h-full bg-oro/80" />
+        </div>
+
+        {/* Indicador de scroll (sin texto) */}
+        <motion.div style={{ opacity: hintOp }} className="absolute bottom-7 left-1/2 z-20 -translate-x-1/2">
+          <div className="h-9 w-5 rounded-full border border-humo/40 p-1">
+            <div className="mx-auto h-2 w-0.5 animate-bounce rounded-full bg-humo/70" />
           </div>
-          <p className="mt-2 text-[10px] uppercase tracking-widest2 text-humo/50">Desliza</p>
         </motion.div>
       </div>
     </section>

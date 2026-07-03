@@ -1,62 +1,110 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { DESTACADOS } from '../data/proyectos';
 import type { ProyectoDestacado } from '../data/proyectos';
-import { Chip, Etiqueta, Marco } from '../lib/ui';
-import { aparecer, enVista } from '../lib/motion';
+import { Chip, Etiqueta } from '../lib/ui';
 
-function Fila({ p, i }: { p: ProyectoDestacado; i: number }) {
-  const invertido = i % 2 === 1;
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const parallax = useTransform(scrollYProgress, [0, 1], ['6%', '-6%']);
+const N = DESTACADOS.length;
+
+/** Un panel a pantalla completa dentro del riel horizontal. */
+function Panel({ p, index, activo }: { p: ProyectoDestacado; index: number; activo: boolean }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (activo) v.play().catch(() => {});
+    else v.pause();
+  }, [activo]);
 
   return (
-    <motion.article
-      ref={ref}
-      variants={aparecer}
-      {...enVista}
-      className="grid items-center gap-8 md:grid-cols-2 md:gap-14"
-    >
-      {/* Media con parallax sutil */}
-      <div className={invertido ? 'md:order-2' : ''}>
-        <motion.div style={{ y: parallax }} className={p.vertical ? 'mx-auto max-w-[300px]' : ''}>
-          <Marco media={p.media} vertical={p.vertical} />
-        </motion.div>
+    <div className="relative h-screen w-screen shrink-0 overflow-hidden bg-tinta">
+      {/* Media de fondo */}
+      {p.media.tipo === 'video' ? (
+        <video
+          ref={videoRef}
+          src={p.media.src}
+          poster={p.media.poster}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      ) : (
+        <img src={p.media.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      )}
+
+      {/* Degradados para legibilidad */}
+      <div className="absolute inset-0 bg-gradient-to-r from-tinta via-tinta/70 to-tinta/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-tinta/90 via-transparent to-tinta/30" />
+
+      {/* Número de panel */}
+      <div className="absolute right-8 top-24 z-10 font-display text-sm text-humo/60 sm:right-14">
+        <span className="text-oro">{String(index + 1).padStart(2, '0')}</span>
+        <span className="mx-1.5 text-humo/30">/</span>
+        {String(N).padStart(2, '0')}
       </div>
 
-      {/* Texto */}
-      <div className={invertido ? 'md:order-1' : ''}>
-        <Etiqueta>{p.etiqueta}</Etiqueta>
-        <h3 className="mt-3 font-display text-3xl leading-tight text-marfil md:text-[34px]">{p.nombre}</h3>
-        <p className="mt-3 font-display text-lg italic text-oro/90">{p.tagline}</p>
-        <p className="mt-4 max-w-xl leading-relaxed text-humo">{p.descripcion}</p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {p.stack.map((s) => (
-            <Chip key={s}>{s}</Chip>
-          ))}
-        </div>
+      {/* Contenido */}
+      <div className="contenedor absolute inset-0 z-10 flex items-end pb-20 sm:items-center sm:pb-0">
+        <motion.div
+          initial={false}
+          animate={activo ? { opacity: 1, y: 0 } : { opacity: 0.15, y: 24 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-xl"
+        >
+          <Etiqueta>{p.etiqueta}</Etiqueta>
+          <h3 className="mt-3 font-display text-4xl leading-[1.05] text-marfil sm:text-5xl md:text-6xl">
+            {p.nombre}
+          </h3>
+          <p className="mt-4 font-display text-xl italic text-oro/90 sm:text-2xl">{p.tagline}</p>
+          <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-humo">{p.descripcion}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {p.stack.map((s) => (
+              <Chip key={s}>{s}</Chip>
+            ))}
+          </div>
+        </motion.div>
       </div>
-    </motion.article>
+    </div>
   );
 }
 
 export default function Destacados() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [activo, setActivo] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+
+  // El riel se desplaza horizontalmente conforme scrolleas (cámara hacia la derecha).
+  const x = useTransform(scrollYProgress, [0, 1], ['0vw', `-${(N - 1) * 100}vw`]);
+  const barra = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
+
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    const idx = Math.min(N - 1, Math.max(0, Math.round(v * (N - 1))));
+    setActivo(idx);
+  });
+
   return (
-    <section id="proyectos" className="border-t border-borde/60 py-24 md:py-32">
-      <div className="contenedor">
-        <motion.div variants={aparecer} {...enVista} className="mb-16 max-w-2xl">
-          <p className="kicker mb-4">Proyectos destacados</p>
-          <h2 className="titulo-seccion">
-            Cada proyecto resuelve un costo, un cierre o una{' '}
-            <span className="italic text-oro">conversión concreta</span>.
-          </h2>
+    <section id="proyectos" ref={ref} className="relative" style={{ height: `${N * 100}vh` }}>
+      <div className="sticky top-0 h-screen overflow-hidden">
+        {/* Encabezado flotante */}
+        <div className="pointer-events-none absolute left-0 right-0 top-16 z-20">
+          <div className="contenedor">
+            <p className="kicker">Proyectos destacados</p>
+          </div>
+        </div>
+
+        {/* Riel horizontal */}
+        <motion.div style={{ x, width: `${N * 100}vw` }} className="flex h-full">
+          {DESTACADOS.map((p, i) => (
+            <Panel key={p.id} p={p} index={i} activo={activo === i} />
+          ))}
         </motion.div>
 
-        <div className="space-y-24 md:space-y-32">
-          {DESTACADOS.map((p, i) => (
-            <Fila key={p.id} p={p} i={i} />
-          ))}
+        {/* Barra de progreso horizontal */}
+        <div className="absolute inset-x-0 bottom-0 z-20 h-0.5 bg-borde/30">
+          <motion.div style={{ width: barra }} className="h-full bg-oro/80" />
         </div>
       </div>
     </section>

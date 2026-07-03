@@ -39,7 +39,7 @@ export const DESTACADOS: ProyectoDestacado[] = [
     descripcion:
       'Dashboard 100% local y solo-lectura que escanea mis transcripts, agentes y memorias: cuánto gasto por modelo, cuánto rinde (ROI real), qué corre ahora mismo y qué mejorar. Incluye "El Sueño", que cada mañana analiza mis últimas 24 h y me deja mejoras accionables.',
     stack: ['React', 'Vite', 'Node', 'Claude API', 'graphify'],
-    media: { tipo: 'imagen', src: `${M}/motor/roi.jpg` },
+    media: { tipo: 'video', src: `${M}/motor/showcase.mp4`, poster: `${M}/motor/resumen.jpg` },
     etiqueta: 'Propio · nuevo',
   },
   {
@@ -49,7 +49,7 @@ export const DESTACADOS: ProyectoDestacado[] = [
     descripcion:
       'PWA cobrable donde eliges una deidad mexica y la IA te compone un canto medicina personalizado. MVP en producción con Stripe, 354 tests en verde y pipeline audiovisual propio para el universo visual del festival.',
     stack: ['Next.js', 'Supabase', 'Stripe', 'Suno', 'ffmpeg'],
-    media: { tipo: 'video', src: `${M}/tlaltipac/promo-tlaloc.mp4`, poster: `${M}/tlaltipac/hero-4k.jpg` },
+    media: { tipo: 'video', src: `${M}/tlaltipac/loop-mictlantecuhtli.mp4`, poster: `${M}/tlaltipac/arte-mictlantecuhtli.jpg` },
     etiqueta: 'Propio · en producción',
     vertical: true,
   },
