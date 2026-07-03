@@ -11,10 +11,11 @@ export interface Media {
   objPos?: string;
 }
 
-/** Mockup opcional flotando sobre el fondo (captura real del producto). */
+/** Mockup opcional flotando sobre el fondo (captura o video real del producto). */
 export interface Mockup {
   tipo: 'telefono' | 'navegador';
-  src: string;
+  src: string; // .jpg/.png o .mp4 (se detecta solo)
+  poster?: string; // poster si src es video
   titulo?: string; // barra del navegador
 }
 
@@ -52,6 +53,16 @@ export const DESTACADOS: ProyectoDestacado[] = [
     etiqueta: 'Propio · nuevo',
   },
   {
+    id: 'kontly',
+    nombre: 'Kontly · Agente Contador',
+    tagline: 'Cierre contable de 16 h a 2 h',
+    descripcion: 'Descarga del SAT, clasifica con IA y arma pólizas cuadradas.',
+    stack: ['Python', 'FastAPI', 'Claude'],
+    media: { tipo: 'imagen', src: `${M}/kontly/07.jpg` },
+    mockup: { tipo: 'navegador', src: `${M}/kontly/showcase.mp4`, poster: `${M}/kontly/showcase.jpg`, titulo: 'kontly.vercel.app' },
+    etiqueta: 'Cliente · demo vivo',
+  },
+  {
     id: 'tlaltipac',
     nombre: 'Tlaltipac',
     tagline: 'App de música con IA · deidades mexicas',
@@ -79,11 +90,11 @@ export const DESTACADOS: ProyectoDestacado[] = [
   {
     id: 'ombu',
     nombre: 'Ombu School',
-    tagline: 'Marca completa para una escuela, con IA',
-    descripcion: 'Personajes, video, web y venta de fiestas con Stripe.',
-    stack: ['Astro', 'Higgsfield', 'Stripe'],
+    tagline: 'Marca + web con venta de fiestas',
+    descripcion: 'Personajes IA, sitio, reserva de fiestas con Stripe y agenda.',
+    stack: ['Astro', 'Stripe', 'Higgsfield'],
     media: { tipo: 'video', src: `${M}/ombu/personaje-ombu.mp4`, poster: `${M}/ombu/personaje-ombu.jpg` },
-    mockup: { tipo: 'navegador', src: `${M}/ombu/sitio-home.jpg`, titulo: 'ombu.school' },
+    mockup: { tipo: 'navegador', src: `${M}/ombu/sitio-fiestas.jpg`, titulo: 'ombu-primary.vercel.app/fiestas' },
     etiqueta: 'Cliente',
   },
   {

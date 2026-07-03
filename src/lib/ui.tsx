@@ -12,6 +12,14 @@ export function MockupProducto({ mockup }: { mockup: Mockup }) {
   const [oculto, setOculto] = useState(false);
   if (oculto) return null;
 
+  const esVideo = mockup.src.endsWith('.mp4');
+  const Contenido = ({ clase }: { clase: string }) =>
+    esVideo ? (
+      <video src={mockup.src} poster={mockup.poster} muted loop autoPlay playsInline className={clase} />
+    ) : (
+      <img src={mockup.src} alt="" onError={() => setOculto(true)} className={clase} />
+    );
+
   if (mockup.tipo === 'telefono') {
     return (
       <motion.div
@@ -21,12 +29,7 @@ export function MockupProducto({ mockup }: { mockup: Mockup }) {
         className="pointer-events-none absolute right-[7vw] top-1/2 z-[6] hidden -translate-y-1/2 lg:block"
       >
         <div className="relative aspect-[9/19] h-[70vh] overflow-hidden rounded-[2.4rem] border-[7px] border-[#0f1118] bg-black shadow-[0_50px_120px_-20px_rgba(0,0,0,0.85)]">
-          <img
-            src={mockup.src}
-            alt=""
-            onError={() => setOculto(true)}
-            className="h-full w-full object-cover object-top"
-          />
+          <Contenido clase="h-full w-full object-cover object-top" />
           <div className="absolute left-1/2 top-2.5 h-1.5 w-16 -translate-x-1/2 rounded-full bg-black/80" />
         </div>
       </motion.div>
@@ -49,7 +52,7 @@ export function MockupProducto({ mockup }: { mockup: Mockup }) {
             <span className="ml-3 rounded bg-tinta px-2.5 py-0.5 text-[10px] text-humo">{mockup.titulo}</span>
           )}
         </div>
-        <img src={mockup.src} alt="" onError={() => setOculto(true)} className="block w-full" />
+        <Contenido clase="block w-full" />
       </div>
     </motion.div>
   );
