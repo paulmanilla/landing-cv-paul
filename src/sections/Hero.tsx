@@ -1,30 +1,28 @@
 import { useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform, useMotionValueEvent, useMotionTemplate } from 'framer-motion';
+import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 
 /**
- * Hero limpio y cinematográfico (scroll-scrubbed):
- *  1) Arranca cerrado en la cabeza de Tlaloc; "PAUL MANILLA" queda DETRÁS de la
- *     cabeza (dos copias sincronizadas del video: la de fondo lleva el nombre
- *     encima, la delantera enmascarada sobre la cabeza lo ocluye).
- *  2) Al scrollear, la toma "baja" (object-position) revelando el cuerpo completo.
- *  3) Al final, el video se encoge en forma de card y sube hacia la siguiente página.
- *  Sin más textos. Overlay mínimo para que Tlaloc se vea claro.
+ * Hero limpio con scroll-scrubbing, SIEMPRE enfocado en el rostro de Tlaloc:
+ *  - Los primeros scrolls reproducen el video (Tlaloc invoca la orbe) sin mover
+ *    el encuadre: el foco se queda en la cara todo el tiempo (nada de revelar el
+ *    cuerpo).
+ *  - "PAUL MANILLA" queda DETRÁS de la cabeza (dos copias sincronizadas del video;
+ *    la delantera enmascarada sobre el rostro ocluye el centro del nombre).
+ *  - Cuando el video termina, la escena desciende suavemente a la siguiente sección.
  */
+const FIN = 0.9; // fracción del scroll en la que termina el video
+
 export default function Hero() {
   const seccionRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLVideoElement>(null);
   const fgRef = useRef<HTMLVideoElement>(null);
   const objetivo = useRef(0);
 
-  const { scrollYProgress } = useScroll({
-    target: seccionRef,
-    offset: ['start start', 'end end'],
-  });
+  const { scrollYProgress } = useScroll({ target: seccionRef, offset: ['start start', 'end end'] });
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
     objetivo.current = v;
   });
 
-  // Scrub: ambas copias siguen el scroll (mismo currentTime) con lerp.
   useEffect(() => {
     const bg = bgRef.current;
     const fg = fgRef.current;
@@ -36,7 +34,8 @@ export default function Hero() {
     const tick = () => {
       const dur = bg.duration || fg.duration;
       if (dur) {
-        const meta = Math.min(objetivo.current, 0.999) * dur;
+        const t = Math.min(objetivo.current / FIN, 1); // el video termina en FIN
+        const meta = t * (dur - 0.05);
         for (const v of [bg, fg]) {
           const d = meta - v.currentTime;
           if (Math.abs(d) > 0.008) {
@@ -54,29 +53,23 @@ export default function Hero() {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  // Coreografía por progreso de scroll (p 0→1).
-  const posY = useTransform(scrollYProgress, [0, 0.5, 1], ['15%', '62%', '62%']); // baja la toma → cuerpo
-  const objPos = useMotionTemplate`50% ${posY}`;
-  const escala = useTransform(scrollYProgress, [0, 0.5, 0.62, 1], [1.08, 1, 1, 0.5]); // encoge en card
-  const y = useTransform(scrollYProgress, [0, 0.62, 1], ['0vh', '0vh', '-15vh']); // sube
-  const radio = useTransform(scrollYProgress, [0, 0.6, 0.82], ['0px', '0px', '24px']);
-  const sombra = useTransform(scrollYProgress, [0.6, 0.82], [0, 1]);
-  const overlayOp = useTransform(scrollYProgress, [0, 0.5], [0.28, 0.14]); // capa mínima → Tlaloc claro
-  const nombreOp = useTransform(scrollYProgress, [0, 0.24, 0.36], [1, 1, 0]);
+  // Encuadre FIJO en el rostro (no se mueve mientras corre el video).
+  const objPos = '50% 18%';
+  // Zoom mínimo de asentamiento; al terminar el video, la escena desciende y se atenúa.
+  const escala = useTransform(scrollYProgress, [0, FIN, 1], [1.06, 1, 1.02]);
+  const descenderY = useTransform(scrollYProgress, [FIN, 1], ['0vh', '9vh']);
+  const overlayOp = useTransform(scrollYProgress, [0, 0.5, FIN, 1], [0.26, 0.13, 0.13, 0.45]);
+  const nombreOp = useTransform(scrollYProgress, [0, 0.24, 0.34], [1, 1, 0]);
   const nombreY = useTransform(scrollYProgress, [0, 0.5], ['2%', '-4%']);
   const hintOp = useTransform(scrollYProgress, [0, 0.1], [1, 0]);
   const barra = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
-  // Máscara sobre el rostro: ocluye el CENTRO del nombre en una sola línea.
   const mascara = 'radial-gradient(ellipse 23% 34% at 50% 50%, #000 58%, transparent 82%)';
 
   return (
-    <section id="top" ref={seccionRef} className="relative h-[240vh]">
-      <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden bg-tinta">
-        <motion.div
-          style={{ scale: escala, y, borderRadius: radio }}
-          className="relative h-full w-full overflow-hidden"
-        >
+    <section id="top" ref={seccionRef} className="relative h-[220vh]">
+      <div className="sticky top-0 h-screen overflow-hidden bg-tinta">
+        <motion.div style={{ y: descenderY }} className="absolute inset-0">
           {/* Copia de FONDO */}
           <motion.video
             ref={bgRef}
@@ -85,15 +78,15 @@ export default function Hero() {
             muted
             playsInline
             preload="auto"
-            style={{ objectPosition: objPos }}
+            style={{ scale: escala, objectPosition: objPos }}
             className="absolute inset-0 z-0 h-full w-full object-cover"
           />
 
-          {/* Capa oscura mínima + degradado inferior para el nombre */}
+          {/* Capa oscura mínima → Tlaloc claro; degradado inferior para el nombre */}
           <motion.div style={{ opacity: overlayOp }} className="absolute inset-0 z-[1] bg-tinta" />
-          <div className="absolute inset-0 z-[1] bg-gradient-to-t from-tinta/70 via-transparent to-transparent" />
+          <div className="absolute inset-0 z-[1] bg-gradient-to-t from-tinta/60 via-transparent to-transparent" />
 
-          {/* NOMBRE — detrás de la cabeza */}
+          {/* NOMBRE — detrás de la cabeza (una línea; el rostro ocluye el centro) */}
           <motion.div
             style={{ y: nombreY, opacity: nombreOp }}
             className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center"
@@ -104,21 +97,15 @@ export default function Hero() {
             </h1>
           </motion.div>
 
-          {/* Copia DELANTERA enmascarada — la cabeza ocluye el nombre */}
+          {/* Copia DELANTERA enmascarada — el rostro ocluye el nombre */}
           <motion.video
             ref={fgRef}
             src="media/tlaltipac/hero-scrub.mp4"
             muted
             playsInline
             preload="auto"
-            style={{ objectPosition: objPos, WebkitMaskImage: mascara, maskImage: mascara }}
+            style={{ scale: escala, objectPosition: objPos, WebkitMaskImage: mascara, maskImage: mascara }}
             className="absolute inset-0 z-[3] h-full w-full object-cover"
-          />
-
-          {/* Sombra/borde de card cuando se encoge */}
-          <motion.div
-            style={{ opacity: sombra, borderRadius: radio }}
-            className="pointer-events-none absolute inset-0 z-[4] ring-1 ring-white/10 [box-shadow:0_40px_120px_-20px_rgba(0,0,0,0.9)]"
           />
         </motion.div>
 
@@ -127,7 +114,7 @@ export default function Hero() {
           <motion.div style={{ width: barra }} className="h-full bg-oro/80" />
         </div>
 
-        {/* Indicador de scroll (sin texto) */}
+        {/* Indicador de scroll */}
         <motion.div style={{ opacity: hintOp }} className="absolute bottom-7 left-1/2 z-20 -translate-x-1/2">
           <div className="h-9 w-5 rounded-full border border-humo/40 p-1">
             <div className="mx-auto h-2 w-0.5 animate-bounce rounded-full bg-humo/70" />
