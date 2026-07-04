@@ -41,9 +41,9 @@ function Panel({ p, index, activo }: { p: ProyectoDestacado; index: number; acti
         />
       )}
 
-      {/* Degradados para legibilidad */}
-      <div className="absolute inset-0 bg-gradient-to-r from-tinta via-tinta/70 to-tinta/10" />
-      <div className="absolute inset-0 bg-gradient-to-t from-tinta/90 via-transparent to-tinta/30" />
+      {/* Degradados SOLO donde va el texto (abajo-izquierda); el resto respira */}
+      <div className="absolute inset-0 bg-gradient-to-r from-tinta/95 via-tinta/45 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-tinta/80 via-transparent to-transparent" />
 
       {/* Mockup del producto (si hay captura) */}
       {p.mockup && <MockupProducto mockup={p.mockup} />}

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -50,6 +50,12 @@ body::before {
 ::-webkit-scrollbar-thumb {
   background: #262a36;
   border-radius: 6px;
+}
+
+@keyframes sheen {
+  to {
+    background-position: -250% 0;
+  }
 }
 
 @layer components {

@@ -3,10 +3,9 @@ import Hero from './sections/Hero';
 import Prueba from './sections/Prueba';
 import Capacidades from './sections/Capacidades';
 import Destacados from './sections/Destacados';
-import MasTrabajo from './sections/MasTrabajo';
+import Grafo from './sections/Grafo';
 import Metodo from './sections/Metodo';
-import About from './sections/About';
-import Contacto, { Footer } from './sections/Contacto';
+import Contacto from './sections/Contacto';
 
 export default function App() {
   return (
@@ -17,12 +16,10 @@ export default function App() {
         <Prueba />
         <Capacidades />
         <Destacados />
-        <MasTrabajo />
+        <Grafo />
         <Metodo />
-        <About />
         <Contacto />
       </main>
-      <Footer />
     </div>
   );
 }

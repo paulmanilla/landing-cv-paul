@@ -16,6 +16,8 @@ export default {
       fontFamily: {
         display: ['Fraunces', 'ui-serif', 'Georgia', 'serif'],
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Display moderno para la marca (hero): Clash Display → Space Grotesk fallback.
+        marca: ['"Clash Display"', '"Space Grotesk"', 'Inter', 'sans-serif'],
       },
       letterSpacing: {
         widest2: '0.28em',

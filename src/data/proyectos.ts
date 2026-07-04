@@ -13,10 +13,13 @@ export interface Media {
 
 /** Mockup opcional flotando sobre el fondo (captura o video real del producto). */
 export interface Mockup {
-  tipo: 'telefono' | 'navegador';
+  tipo: 'telefono' | 'navegador' | 'instagram' | 'instagram-feed';
   src: string; // .jpg/.png o .mp4 (se detecta solo)
   poster?: string; // poster si src es video
   titulo?: string; // barra del navegador
+  usuario?: string; // handle de Instagram
+  pie?: string; // caption del post de Instagram
+  imagenes?: string[]; // instagram-feed: grid que se va llenando en automático
 }
 
 export interface ProyectoDestacado {
@@ -58,8 +61,7 @@ export const DESTACADOS: ProyectoDestacado[] = [
     tagline: 'Cierre contable de 16 h a 2 h',
     descripcion: 'Descarga del SAT, clasifica con IA y arma pólizas cuadradas.',
     stack: ['Python', 'FastAPI', 'Claude'],
-    media: { tipo: 'imagen', src: `${M}/kontly/07.jpg` },
-    mockup: { tipo: 'navegador', src: `${M}/kontly/showcase.mp4`, poster: `${M}/kontly/showcase.jpg`, titulo: 'kontly.vercel.app' },
+    media: { tipo: 'video', src: `${M}/kontly/showcase.mp4`, poster: `${M}/kontly/showcase.jpg` },
     etiqueta: 'Cliente · demo vivo',
   },
   {
@@ -74,8 +76,8 @@ export const DESTACADOS: ProyectoDestacado[] = [
       poster: `${M}/tlaltipac/arte-mictlantecuhtli.jpg`,
       objPos: '50% 6%', // mostrar el rostro del personaje
     },
-    // mockup del home con Xochipilli — se enchufa cuando esté la captura
-    mockup: { tipo: 'telefono', src: `${M}/tlaltipac/app-home.jpg` },
+    // mockup: video del tour de la app cambiando de deidad (Xochipilli → Mictlantecuhtli → Tláloc…)
+    mockup: { tipo: 'telefono', src: `${M}/tlaltipac/app-swap.mp4`, poster: `${M}/tlaltipac/app-home.jpg` },
     etiqueta: 'Propio · en producción',
   },
   {
@@ -84,7 +86,7 @@ export const DESTACADOS: ProyectoDestacado[] = [
     tagline: 'Reels narrados por un avatar IA',
     descripcion: 'Voz y lip-sync de IA, de guion a video.',
     stack: ['Higgsfield', 'ElevenLabs', 'Kling'],
-    media: { tipo: 'video', src: `${M}/chuen/presentacion.mp4`, poster: `${M}/chuen/presentacion.jpg`, objPos: '50% 20%' },
+    media: { tipo: 'video', src: `${M}/chuen/hero.mp4`, poster: `${M}/chuen/hero.jpg`, objPos: '50% 20%' },
     etiqueta: 'Pipeline IA end-to-end',
   },
   {
@@ -94,7 +96,7 @@ export const DESTACADOS: ProyectoDestacado[] = [
     descripcion: 'Personajes IA, sitio, reserva de fiestas con Stripe y agenda.',
     stack: ['Astro', 'Stripe', 'Higgsfield'],
     media: { tipo: 'video', src: `${M}/ombu/personaje-ombu.mp4`, poster: `${M}/ombu/personaje-ombu.jpg` },
-    mockup: { tipo: 'navegador', src: `${M}/ombu/sitio-fiestas.jpg`, titulo: 'ombu-primary.vercel.app/fiestas' },
+    mockup: { tipo: 'navegador', src: `${M}/ombu/sitio-guardianes.jpg`, titulo: 'ombu-primary.vercel.app/guardianes' },
     etiqueta: 'Cliente',
   },
   {
@@ -103,7 +105,20 @@ export const DESTACADOS: ProyectoDestacado[] = [
     tagline: 'Publica mi Instagram solo, a diario',
     descripcion: 'Diseña, renderiza y publica el feed en automático.',
     stack: ['n8n', 'Meta Graph API', 'ffmpeg'],
-    media: { tipo: 'imagen', src: `${M}/redes/aspiracional-vida.jpg` },
+    media: { tipo: 'imagen', src: `${M}/paul/ventanal.jpg`, objPos: '32% 42%' },
+    mockup: {
+      tipo: 'instagram-feed',
+      src: '',
+      usuario: 'paul.manilla',
+      imagenes: [
+        `${M}/redes/campana-universidad.jpg`,
+        `${M}/redes/aspiracional-vida.jpg`,
+        `${M}/paul/oficina.jpg`,
+        `${M}/paul/retrato.jpg`,
+        `${M}/paul/hero-caminando.jpg`,
+        `${M}/paul/headshot.jpg`,
+      ],
+    },
     etiqueta: 'Propio · en producción',
   },
   {
@@ -119,9 +134,23 @@ export const DESTACADOS: ProyectoDestacado[] = [
 
 export const GRID: ProyectoGrid[] = [
   {
-    nombre: 'Agente de CRM (GoHighLevel)',
-    tagline: 'Un agente que opera un CRM real',
-    descripcion: 'Claude + MCP operando GoHighLevel: triage de ~417 chats de WhatsApp.',
+    nombre: 'Hermes',
+    tagline: 'Agentes que trabajan 24/7, sin que yo esté',
+    descripcion: 'Orquestador en Docker: agentes que vigilan, responden y ejecutan tareas mientras duermo.',
+    stack: ['Docker', 'Claude', 'n8n'],
+    etiqueta: 'Propio · siempre encendido',
+  },
+  {
+    nombre: 'Automatizaciones a la medida',
+    tagline: 'Procesos que corren mientras duermes',
+    descripcion: 'Conecto apps, IA y datos con n8n y MCP para que el trabajo repetitivo se haga solo.',
+    stack: ['n8n', 'MCP', 'Webhooks'],
+    etiqueta: 'Servicio',
+  },
+  {
+    nombre: 'Agente de CRM',
+    tagline: 'Un agente que opera GoHighLevel solo',
+    descripcion: 'Claude + MCP dan triage a ~417 chats de WhatsApp sin que yo entre.',
     stack: ['Claude', 'MCP', 'GHL'],
     etiqueta: 'Propio',
   },
@@ -141,10 +170,10 @@ export const GRID: ProyectoGrid[] = [
   },
   {
     nombre: 'Ruta de Protección',
-    tagline: 'Endless runner 3D que capta leads',
-    descripcion: 'El escudo es un seguro; jugar enseña la metáfora.',
-    stack: ['Three.js', 'Vite'],
-    etiqueta: 'Propio',
+    tagline: 'Un videojuego 3D que capta leads',
+    descripcion: 'Endless runner en el navegador: el escudo es un seguro; jugar enseña la metáfora.',
+    stack: ['Three.js', 'Vite', 'WebGL'],
+    etiqueta: 'Propio · videojuego',
   },
   {
     nombre: 'Constructor de Páginas',
