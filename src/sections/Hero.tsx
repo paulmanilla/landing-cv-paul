@@ -1,130 +1,169 @@
-import { useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+import { gsap, useGSAP } from '../lib/gsap';
 
 /**
- * Hero. El video de Tlaloc está PAUSADO y se reproduce/rebobina con el scroll
- * (scrub): el video se re-encodeó all-intra (cada frame es keyframe) para que el
- * seek sea instantáneo y NO parpadee. "PAUL MANILLA" en Helvetica limpia, con
- * revelación LATERAL: cada palabra emerge desde su orilla interior mientras una
- * línea de luz viaja con el frente de revelación (motion graphics). El nombre es
- * el protagonista: permanece todo el hero y solo se despide al final.
+ * HERO cinematográfico. Paul es el protagonista: su video (all-intra) está
+ * PAUSADO y el scroll controla video.currentTime con un lerp en gsap.ticker
+ * (mantequilla, sin parpadeo). La sección se PINEA con ScrollTrigger mientras
+ * el nombre gigante (Anton) se revela letra por letra y deriva cinéticamente.
+ * Respeta prefers-reduced-motion vía gsap.matchMedia().
  */
 
+function Palabra({ texto, clase }: { texto: string; clase: string }) {
+  return (
+    <span aria-hidden className={`inline-flex overflow-hidden pb-[0.06em] ${clase}`}>
+      {texto.split('').map((letra, i) => (
+        <span key={i} className="hero-letra inline-block will-change-transform">
+          {letra}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export default function Hero() {
-  const seccionRef = useRef<HTMLDivElement>(null);
+  const seccionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const { scrollYProgress } = useScroll({ target: seccionRef, offset: ['start start', 'end end'] });
 
-  const escala = useTransform(scrollYProgress, [0, 1], [1.05, 1.12]);
-  // El nombre permanece TODO el hero y solo se desvanece al final (0.92 → 1).
-  const nombreOp = useTransform(scrollYProgress, [0, 0.92, 1], [1, 1, 0]);
-  const nombreY = useTransform(scrollYProgress, [0, 1], ['0px', '-26px']);
-  const hintOp = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
-  const barra = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
+  useGSAP(
+    () => {
+      const video = videoRef.current;
+      if (!video) return;
 
-  // SCRUB: el scroll controla el tiempo del video (con lerp suave). Como el video
-  // es all-intra, cada seek cae exacto en su frame → reproducción fluida sin flicker.
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.pause();
-    // Primar el decoder (necesario en algunos navegadores para permitir seek).
-    v.play().then(() => v.pause()).catch(() => {});
+      const mm = gsap.matchMedia();
 
-    let raf = 0;
-    const dur = () => (Number.isFinite(v.duration) && v.duration > 0 ? v.duration : 8);
-    const tick = () => {
-      const p = Math.min(1, Math.max(0, scrollYProgress.get()));
-      const objetivo = p * dur();
-      const actual = v.currentTime;
-      const delta = objetivo - actual;
-      if (Math.abs(delta) > 0.002) v.currentTime = actual + delta * 0.2;
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [scrollYProgress]);
+      mm.add(
+        {
+          ok: '(prefers-reduced-motion: no-preference)',
+          reduce: '(prefers-reduced-motion: reduce)',
+        },
+        (ctx) => {
+          const { ok } = ctx.conditions as { ok: boolean };
 
-  const rev = { duration: 1.6, ease: [0.16, 1, 0.3, 1] as const, delay: 0.4 };
+          if (!ok) {
+            // Sin movimiento: todo visible y estático, sin pin ni scrub.
+            gsap.set('.hero-letra, .hero-sub, .hero-hint, .hero-nombre', {
+              clearProps: 'all',
+              opacity: 1,
+              yPercent: 0,
+            });
+            return;
+          }
 
-  /** Palabra Helvetica con revelación lateral (clip) + línea de luz que viaja. */
-  function Palabra({
-    texto,
-    clipDesde,
-    lineaDesde,
-    lineaHasta,
-  }: {
-    texto: string;
-    clipDesde: string;
-    lineaDesde: string;
-    lineaHasta: string;
-  }) {
-    return (
-      <div className="relative">
-        <motion.div
-          initial={{ clipPath: clipDesde }}
-          animate={{ clipPath: 'inset(0 0% 0 0%)' }}
-          transition={rev}
-          className="block whitespace-nowrap font-marca text-[8.4vw] font-bold uppercase leading-[0.9] tracking-[0.005em] text-white"
-        >
-          {texto}
-        </motion.div>
+          // ——— Entrada (una vez, al cargar) ———
+          gsap
+            .timeline({ defaults: { ease: 'power4.out' } })
+            .fromTo(
+              '.hero-letra',
+              { yPercent: 118 },
+              { yPercent: 0, duration: 1.25, stagger: 0.05, delay: 0.3 }
+            )
+            .fromTo('.hero-sub', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9 }, '-=0.65')
+            .fromTo('.hero-hint', { opacity: 0 }, { opacity: 1, duration: 0.7 }, '-=0.4');
 
-        {/* Línea de luz que viaja con el frente de revelación (motion graphics) */}
-        <motion.span
-          aria-hidden
-          className="pointer-events-none absolute top-1/2 z-[3] h-[6.6vw] w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white [box-shadow:0_0_26px_9px_rgba(255,255,255,0.85),0_0_64px_22px_rgba(120,200,255,0.35)]"
-          initial={{ left: lineaDesde, opacity: 0 }}
-          animate={{ left: [lineaDesde, lineaHasta], opacity: [0, 1, 1, 0] }}
-          transition={{ duration: rev.duration, delay: rev.delay, ease: rev.ease, times: [0, 0.12, 0.82, 1] }}
-        />
-      </div>
-    );
-  }
+          // ——— Scrub del video: el scroll manda, un lerp lo suaviza ———
+          video.pause();
+          video.play().then(() => video.pause()).catch(() => {});
+          const duracion = () =>
+            Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 8;
+
+          let objetivo = 0;
+          const tick = () => {
+            const delta = objetivo - video.currentTime;
+            if (Math.abs(delta) > 0.002) video.currentTime = video.currentTime + delta * 0.16;
+          };
+          gsap.ticker.add(tick);
+
+          // ——— Pin + timeline cinética atada al scroll ———
+          gsap
+            .timeline({
+              defaults: { ease: 'none' },
+              scrollTrigger: {
+                trigger: seccionRef.current,
+                start: 'top top',
+                end: '+=260%',
+                pin: true,
+                scrub: true,
+                onUpdate: (self) => {
+                  objetivo = self.progress * duracion();
+                },
+              },
+            })
+            .fromTo('.hero-video', { scale: 1.05 }, { scale: 1.14 }, 0)
+            .to('.hero-palabra-a', { xPercent: -7 }, 0)
+            .to('.hero-palabra-b', { xPercent: 7 }, 0)
+            .to('.hero-sub, .hero-hint', { opacity: 0, y: -16, duration: 0.16 }, 0.02)
+            .fromTo(
+              '.hero-titulos',
+              { opacity: 0, y: 28 },
+              { opacity: 1, y: 0, duration: 0.16, ease: 'power2.out' },
+              0.4
+            )
+            .to('.hero-titulos', { opacity: 0, y: -28, duration: 0.14 }, 0.74)
+            .to('.hero-nombre', { opacity: 0, duration: 0.12 }, 0.86);
+
+          return () => {
+            gsap.ticker.remove(tick);
+          };
+        }
+      );
+    },
+    { scope: seccionRef }
+  );
 
   return (
-    <section id="top" ref={seccionRef} className="relative h-[200vh]">
-      <div className="sticky top-0 h-screen overflow-hidden bg-tinta">
-        {/* Video de Tlaloc — PAUSADO, controlado por el scroll (scrub all-intra) */}
-        <motion.video
-          ref={videoRef}
-          src="media/tlaltipac/hero-scrub.mp4"
-          poster="media/tlaltipac/hero-scrub.jpg"
-          muted
-          playsInline
-          preload="auto"
-          style={{ scale: escala, objectPosition: '50% 16%' }}
-          className="absolute inset-0 z-0 h-full w-full object-cover"
-        />
+    <section
+      ref={seccionRef}
+      id="top"
+      aria-label="Portada"
+      className="relative h-[100svh] overflow-hidden bg-tinta"
+    >
+      {/* Video de Paul — pausado, el scroll lo reproduce (scrub) */}
+      <video
+        ref={videoRef}
+        src="media/web/paul-scrub.mp4"
+        poster="media/web/paul-scrub.jpg"
+        muted
+        playsInline
+        preload="auto"
+        className="hero-video absolute inset-0 h-full w-full object-cover will-change-transform"
+        style={{ objectPosition: '50% 28%' }}
+      />
 
-        {/* NOMBRE — Helvetica, a la altura del torso, revelación lateral */}
-        <motion.div
-          style={{ opacity: nombreOp, y: nombreY }}
-          className="pointer-events-none absolute inset-x-0 top-[62%] z-[2] flex -translate-y-1/2 items-center justify-center"
-        >
-          <div className="flex items-center justify-center">
-            {/* PAUL — se revela desde su orilla derecha (interior) hacia la izquierda */}
-            <Palabra texto="Paul" clipDesde="inset(0 0 0 100%)" lineaDesde="100%" lineaHasta="-1%" />
+      {/* Legibilidad: viñeta baja, sin ensuciar el rostro */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-tinta/90 via-tinta/10 to-tinta/40" />
 
-            {/* Hueco central para el torso de Tlaloc */}
-            <span className="w-[24vw] shrink-0" aria-hidden />
+      {/* Títulos que aparecen a mitad del scrub */}
+      <div className="hero-titulos pointer-events-none absolute inset-x-0 top-[30%] z-10 px-6 text-center opacity-0">
+        <p className="text-[11px] font-medium uppercase tracking-widest2 text-oro sm:text-xs">
+          Ingeniero Civil · IA &amp; Automatización · Consultor de Soluciones Digitales
+        </p>
+      </div>
 
-            {/* MANILLA — se revela desde su orilla izquierda (interior) hacia la derecha */}
-            <Palabra texto="Manilla" clipDesde="inset(0 100% 0 0)" lineaDesde="0%" lineaHasta="101%" />
-          </div>
-        </motion.div>
+      {/* NOMBRE gigante — protagonista junto a Paul */}
+      <div className="hero-nombre absolute inset-x-0 bottom-[9vh] z-10 select-none px-3 text-center">
+        <h1 className="font-kinetic uppercase leading-[0.84] text-marfil">
+          <span className="sr-only">Paul Manilla</span>
+          <span aria-hidden className="block text-[19vw] sm:text-[16vw]">
+            <Palabra texto="PAUL" clase="hero-palabra-a" />
+          </span>
+          <span aria-hidden className="texto-contorno block text-[19vw] sm:text-[16vw]">
+            <Palabra texto="MANILLA" clase="hero-palabra-b" />
+            <span className="hero-palabra-b inline-flex overflow-hidden pb-[0.06em]">
+              <span className="hero-letra inline-block text-oro [-webkit-text-stroke:0]">.</span>
+            </span>
+          </span>
+        </h1>
+        <p className="hero-sub mx-auto mt-5 max-w-xl text-sm leading-snug text-marfil/85 sm:text-base">
+          Construyo herramientas de IA y automatización que resuelven problemas reales de negocio.
+        </p>
+      </div>
 
-        {/* Barra de progreso */}
-        <div className="absolute inset-x-0 top-0 z-20 h-0.5 bg-borde/30">
-          <motion.div style={{ width: barra }} className="h-full bg-oro/80" />
+      {/* Indicador de scroll */}
+      <div className="hero-hint absolute bottom-5 left-1/2 z-10 -translate-x-1/2">
+        <div className="h-9 w-5 rounded-full border border-white/40 p-1">
+          <div className="mx-auto h-2 w-0.5 animate-bounce rounded-full bg-white/70" />
         </div>
-
-        {/* Indicador de scroll */}
-        <motion.div style={{ opacity: hintOp }} className="absolute bottom-7 left-1/2 z-20 -translate-x-1/2">
-          <div className="h-9 w-5 rounded-full border border-white/40 p-1">
-            <div className="mx-auto h-2 w-0.5 animate-bounce rounded-full bg-white/70" />
-          </div>
-        </motion.div>
       </div>
     </section>
   );

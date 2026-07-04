@@ -1,24 +1,31 @@
+import { useEffect } from 'react';
 import Nav from './sections/Nav';
 import Hero from './sections/Hero';
-import Prueba from './sections/Prueba';
-import Capacidades from './sections/Capacidades';
-import Destacados from './sections/Destacados';
-import Grafo from './sections/Grafo';
+import Stats from './sections/Stats';
+import QueHago from './sections/QueHago';
+import Proyectos from './sections/Proyectos';
 import Metodo from './sections/Metodo';
-import Contacto from './sections/Contacto';
+import SobreMi from './sections/SobreMi';
+import Finale from './sections/Finale';
+import { initSmoothScroll } from './lib/smooth';
 
 export default function App() {
+  // Lenis + ScrollTrigger: una sola inicialización en la raíz.
+  useEffect(() => {
+    initSmoothScroll();
+  }, []);
+
   return (
     <div className="relative">
       <Nav />
       <main>
         <Hero />
-        <Prueba />
-        <Capacidades />
-        <Destacados />
-        <Grafo />
+        <Stats />
+        <QueHago />
+        <Proyectos />
         <Metodo />
-        <Contacto />
+        <SobreMi />
+        <Finale />
       </main>
     </div>
   );

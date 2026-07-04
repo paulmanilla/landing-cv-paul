@@ -25,8 +25,8 @@ export const enVista = {
 
 /** Configuración de contacto — EDITA aquí tu WhatsApp/correo. */
 export const CONTACTO = {
-  // ⚠️ Pon tu número real de WhatsApp (formato internacional sin +, ej. 5213312345678)
-  whatsapp: '5213300000000',
+  // WhatsApp real de Paul (formato internacional sin +)
+  whatsapp: '5213313301238',
   mensajeWA: 'Hola Paul, vi tu portafolio y quiero platicar sobre un proyecto de IA.',
   correo: 'paulmanillabello@gmail.com',
 };
