@@ -39,7 +39,6 @@ function MascotaAvatar({ activo }: { activo: boolean }) {
         src="media/asistente/mascota.webp"
         alt=""
         draggable={false}
-        style={{ scaleX: -1 }}
         className="relative z-10 mx-auto h-full w-auto select-none object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]"
         animate={reducir ? undefined : { y: [0, -7, 0] }}
         transition={{ duration: 3.8, ease: 'easeInOut', repeat: Infinity }}
