@@ -143,9 +143,6 @@ export default function Hero() {
         <p className="hero-sub mx-auto mt-5 max-w-2xl text-[11px] font-medium uppercase tracking-widest2 text-marfil/55 sm:text-xs">
           IA &amp; Automatización · Consultor de Soluciones Digitales
         </p>
-        <p className="hero-sub mx-auto mt-3 max-w-2xl text-sm leading-snug text-marfil/85 sm:whitespace-nowrap sm:text-base">
-          Menos trabajo manual. Más ventas cerradas.
-        </p>
       </div>
 
       {/* Indicador de scroll */}
