@@ -14,6 +14,11 @@ const PILARES = [
   },
   {
     n: '03',
+    t: 'Contenido con IA: música, voz y video',
+    d: 'Cantos y música generada, voz clonada y avatares con lip-sync que hablan y cantan, de guion a video. Como Tlaltipac (música) y Chuen (voz).',
+  },
+  {
+    n: '04',
     t: 'Ingeniería y dirección de obra + IA',
     d: 'Más de una década dirigiendo obra, hoy potenciada con IA: renders, documentación y presentación de proyecto.',
   },
@@ -41,7 +46,7 @@ export default function QueHago() {
           scrollTrigger: {
             trigger: ref.current,
             start: 'top top',
-            end: '+=220%',
+            end: '+=300%',
             pin: true,
             scrub: 0.6,
           },
@@ -97,7 +102,7 @@ export default function QueHago() {
           <p className="kicker mb-4">Qué hago</p>
           <h2 className="titulo-seccion">
             No conecto un chatbot. Diseño el sistema que{' '}
-            <span className="italic text-oro">hace el trabajo</span>.
+            <span className="italic text-oro">hace el trabajo por ti</span>.
           </h2>
         </div>
 

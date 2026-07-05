@@ -11,14 +11,12 @@ export interface Media {
   objPos?: string;
 }
 
-/** Mockup opcional flotando sobre el fondo (captura o video real del producto). */
+/** Mockup del producto que la tarjeta renderiza junto a (o en lugar de) la media. */
 export interface Mockup {
-  tipo: 'telefono' | 'navegador' | 'instagram' | 'instagram-feed';
-  src: string; // .jpg/.png o .mp4 (se detecta solo)
+  tipo: 'telefono' | 'instagram-feed';
+  src: string; // telefono: .mp4 del producto (instagram-feed no lo usa)
   poster?: string; // poster si src es video
-  titulo?: string; // barra del navegador
   usuario?: string; // handle de Instagram
-  pie?: string; // caption del post de Instagram
   imagenes?: string[]; // instagram-feed: grid que se va llenando en automático
 }
 
@@ -35,12 +33,14 @@ export interface ProyectoDestacado {
   enlace?: string;
 }
 
-export interface ProyectoGrid {
-  nombre: string;
-  tagline: string;
+/** Servicio ofertable (la oferta de venta): beneficio primero, sin etiquetas. */
+export interface Servicio {
+  /** clave del ícono (ver IconoServicio en Servicios.tsx) */
+  icono: 'agente' | 'automatizar' | 'app' | 'captar' | 'chat' | 'datos';
+  titulo: string;
+  gancho: string;
   descripcion: string;
-  stack: string[];
-  etiqueta: string;
+  incluye: string[];
 }
 
 const M = 'media';
@@ -95,8 +95,7 @@ export const DESTACADOS: ProyectoDestacado[] = [
     tagline: 'Marca + web con venta de fiestas',
     descripcion: 'Personajes IA, sitio, reserva de fiestas con Stripe y agenda.',
     stack: ['Astro', 'Stripe', 'Higgsfield'],
-    media: { tipo: 'video', src: `${M}/ombu/personaje-ombu.mp4`, poster: `${M}/ombu/personaje-ombu.jpg` },
-    mockup: { tipo: 'navegador', src: `${M}/ombu/sitio-guardianes.jpg`, titulo: 'ombu-primary.vercel.app/guardianes' },
+    media: { tipo: 'video', src: `${M}/ombu/personaje-aru.mp4`, poster: `${M}/ombu/personaje-aru.jpg` },
     etiqueta: 'Cliente',
   },
   {
@@ -127,66 +126,63 @@ export const DESTACADOS: ProyectoDestacado[] = [
     tagline: 'Sitios de alta gama que no parecen IA',
     descripcion: 'Dirección de arte y motion, calmado y caro.',
     stack: ['Next.js', 'Framer Motion', 'GSAP'],
-    media: { tipo: 'imagen', src: `${M}/kuranderos/hero.jpg` },
+    // Sitio scroll-cinemático del chocolate de hongos (kuranderos-scroll), el más reciente
+    media: { tipo: 'video', src: `${M}/kuranderos/hongos-scroll.mp4`, poster: `${M}/kuranderos/hongos-scroll.jpg` },
     etiqueta: 'Propio',
   },
 ];
 
-export const GRID: ProyectoGrid[] = [
+/**
+ * La oferta: lo que Paul construye para tu negocio. Beneficio primero, sin
+ * etiquetas de "propio/cliente" — cada uno respaldado por proyectos reales.
+ */
+export const SERVICIOS: Servicio[] = [
   {
-    nombre: 'Hermes',
-    tagline: 'Agentes que trabajan 24/7, sin que yo esté',
-    descripcion: 'Orquestador en Docker: agentes que vigilan, responden y ejecutan tareas mientras duermo.',
-    stack: ['Docker', 'Claude', 'n8n'],
-    etiqueta: 'Propio · siempre encendido',
+    icono: 'agente',
+    titulo: 'Un asistente que trabaja por ti',
+    gancho: 'Encendido 24/7, sin que estés',
+    descripcion:
+      'Un agente de IA que vigila, responde y ejecuta tareas mientras te enfocas en lo importante. No un chatbot: un sistema que opera tu negocio.',
+    incluye: ['Claude', 'n8n', 'MCP'],
   },
   {
-    nombre: 'Automatizaciones a la medida',
-    tagline: 'Procesos que corren mientras duermes',
-    descripcion: 'Conecto apps, IA y datos con n8n y MCP para que el trabajo repetitivo se haga solo.',
-    stack: ['n8n', 'MCP', 'Webhooks'],
-    etiqueta: 'Servicio',
+    icono: 'automatizar',
+    titulo: 'Automatizo lo que hoy haces a mano',
+    gancho: 'El trabajo repetitivo se hace solo',
+    descripcion:
+      'Conecto tus apps, datos e IA para que reportes, seguimientos y captura corran sin que muevas un dedo. Lo que te roba horas, en piloto automático.',
+    incluye: ['n8n', 'MCP', 'Webhooks'],
   },
   {
-    nombre: 'Agente de CRM',
-    tagline: 'Un agente que opera GoHighLevel solo',
-    descripcion: 'Claude + MCP dan triage a ~417 chats de WhatsApp sin que yo entre.',
-    stack: ['Claude', 'MCP', 'GHL'],
-    etiqueta: 'Propio',
+    icono: 'captar',
+    titulo: 'Capto y atiendo clientes en automático',
+    gancho: 'Visitas → clientes, sin que entres',
+    descripcion:
+      'Landing + bots que cotizan, contestan WhatsApp y dan seguimiento solos. Ya lo hago con mi funnel de seguros; lo monto para tu negocio.',
+    incluye: ['Playwright', 'GoHighLevel', 'Meta Ads'],
   },
   {
-    nombre: 'Funnel de seguros',
-    tagline: 'Visitas → cotizaciones automáticas',
-    descripcion: 'Landing + bots que cotizan en el portal GNP, sin API.',
-    stack: ['Next.js', 'Playwright', 'Notion'],
-    etiqueta: 'Propio · en producción',
+    icono: 'chat',
+    titulo: 'Un asistente con IA para tu negocio',
+    gancho: 'Un experto tuyo que nunca duerme',
+    descripcion:
+      'Un chat entrenado en TU información —como el de esta página— que resuelve dudas, agenda y vende a tus clientes a cualquier hora.',
+    incluye: ['Claude', 'RAG', 'WhatsApp'],
   },
   {
-    nombre: 'Inventarios con chat IA',
-    tagline: 'SaaS de consignación en tiempo real',
-    descripcion: 'Chat IA que registra ventas y lleva la cuenta por cobrar.',
-    stack: ['Next.js', 'Supabase', 'Claude'],
-    etiqueta: 'Cliente',
+    icono: 'app',
+    titulo: 'Apps y herramientas a tu medida',
+    gancho: 'De la idea a producción',
+    descripcion:
+      'Dashboards, portales y productos construidos sobre tu operación real, no plantillas. Software que se usa de verdad, no una demo bonita.',
+    incluye: ['Next.js', 'React', 'Supabase'],
   },
   {
-    nombre: 'Ruta de Protección',
-    tagline: 'Un videojuego 3D que capta leads',
-    descripcion: 'Endless runner en el navegador: el escudo es un seguro; jugar enseña la metáfora.',
-    stack: ['Three.js', 'Vite', 'WebGL'],
-    etiqueta: 'Propio · videojuego',
-  },
-  {
-    nombre: 'Constructor de Páginas',
-    tagline: 'CMS visual drag-and-drop',
-    descripcion: 'Arrastra bloques y publica con un clic.',
-    stack: ['Astro', 'Puck', 'Supabase'],
-    etiqueta: 'Propio',
-  },
-  {
-    nombre: 'graphify',
-    tagline: 'Grafos de conocimiento de una operación',
-    descripcion: 'Código y notas en grafos navegables, sin costo de LLM.',
-    stack: ['Embeddings', 'MCP', 'AST'],
-    etiqueta: 'Propio',
+    icono: 'datos',
+    titulo: 'Ordeno y activo tus datos',
+    gancho: 'De caos a decisiones',
+    descripcion:
+      'Grafos de conocimiento, reportes y sistemas que convierten tu información dispersa en algo que puedes consultar y en lo que puedes confiar.',
+    incluye: ['graphify', 'Embeddings', 'MCP'],
   },
 ];

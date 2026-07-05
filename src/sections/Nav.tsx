@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
 import { scrollToId } from '../lib/smooth';
+import { abrirGaleria } from '../lib/galeria-route';
 import { BotonWAIcono } from '../lib/ui';
 
 const ITEMS = [
   { id: 'quehago', label: 'Qué hago' },
   { id: 'proyectos', label: 'Proyectos' },
+  { id: 'servicios', label: 'Servicios' },
   { id: 'metodo', label: 'Método' },
-  { id: 'sobre-mi', label: 'Sobre mí' },
 ] as const;
 
 /**
@@ -75,11 +76,21 @@ export default function Nav() {
             </a>
           ))}
           <a
+            href="#galeria"
+            onClick={(e) => {
+              e.preventDefault();
+              abrirGaleria();
+            }}
+            className="rounded text-[13px] text-marfil/75 transition-colors hover:text-marfil focus:outline-none focus-visible:ring-2 focus-visible:ring-oro/70"
+          >
+            Galería
+          </a>
+          <a
             href="#contacto"
             onClick={(e) => irA(e, 'contacto')}
             className="rounded text-[13px] font-medium text-oro transition-colors hover:text-oro2 focus:outline-none focus-visible:ring-2 focus-visible:ring-oro/70"
           >
-            Hablemos
+            Contacto
           </a>
         </nav>
 

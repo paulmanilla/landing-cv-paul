@@ -93,13 +93,6 @@ export default function Hero() {
             .to('.hero-palabra-a', { xPercent: -7 }, 0)
             .to('.hero-palabra-b', { xPercent: 7 }, 0)
             .to('.hero-sub, .hero-hint', { opacity: 0, y: -16, duration: 0.16 }, 0.02)
-            .fromTo(
-              '.hero-titulos',
-              { opacity: 0, y: 28 },
-              { opacity: 1, y: 0, duration: 0.16, ease: 'power2.out' },
-              0.4
-            )
-            .to('.hero-titulos', { opacity: 0, y: -28, duration: 0.14 }, 0.74)
             .to('.hero-nombre', { opacity: 0, duration: 0.12 }, 0.86);
 
           return () => {
@@ -133,13 +126,6 @@ export default function Hero() {
       {/* Legibilidad: viñeta baja, sin ensuciar el rostro */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-tinta/90 via-tinta/10 to-tinta/40" />
 
-      {/* Títulos que aparecen a mitad del scrub */}
-      <div className="hero-titulos pointer-events-none absolute inset-x-0 top-[30%] z-10 px-6 text-center opacity-0">
-        <p className="text-[11px] font-medium uppercase tracking-widest2 text-oro sm:text-xs">
-          Ingeniero Civil · IA &amp; Automatización · Consultor de Soluciones Digitales
-        </p>
-      </div>
-
       {/* NOMBRE gigante — protagonista junto a Paul */}
       <div className="hero-nombre absolute inset-x-0 bottom-[9vh] z-10 select-none px-3 text-center">
         <h1 className="font-kinetic uppercase leading-[0.84] text-marfil">
@@ -154,8 +140,11 @@ export default function Hero() {
             </span>
           </span>
         </h1>
-        <p className="hero-sub mx-auto mt-5 max-w-xl text-sm leading-snug text-marfil/85 sm:text-base">
-          Construyo herramientas de IA y automatización que resuelven problemas reales de negocio.
+        <p className="hero-sub mx-auto mt-5 max-w-2xl text-[11px] font-medium uppercase tracking-widest2 text-marfil/55 sm:text-xs">
+          IA &amp; Automatización · Consultor de Soluciones Digitales
+        </p>
+        <p className="hero-sub mx-auto mt-3 max-w-2xl text-sm leading-snug text-marfil/85 sm:whitespace-nowrap sm:text-base">
+          Menos trabajo manual. Más ventas cerradas.
         </p>
       </div>
 

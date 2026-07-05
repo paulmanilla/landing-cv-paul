@@ -1,9 +1,9 @@
 import { useRef } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
-import { DESTACADOS, GRID } from '../data/proyectos';
+import { DESTACADOS } from '../data/proyectos';
 
 /** Número de proyectos digitales — derivado de los datos reales, no inventado. */
-const PROYECTOS_DIGITALES = DESTACADOS.length + GRID.length;
+const PROYECTOS_DIGITALES = DESTACADOS.length;
 
 const DATOS = [
   { valor: 10, sufijo: '+', label: 'años en gestión y dirección de proyectos' },
