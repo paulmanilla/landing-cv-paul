@@ -138,7 +138,8 @@ export const DESTACADOS: ProyectoDestacado[] = [
     tagline: 'Medicina ancestral que resuena',
     descripcion: 'Sitio scroll-cinemático con tienda: dirección de arte y motion, calmado y ceremonial.',
     stack: ['Next.js', 'Framer Motion', 'GSAP'],
-    media: { tipo: 'video', src: `${M}/kuranderos/wirikuta.mp4`, poster: `${M}/kuranderos/wirikuta.jpg` },
+    // Hero real del sitio (grabado del proyecto Kuranderos), no un asset suelto
+    media: { tipo: 'video', src: `${M}/kuranderos/wirikuta-hero.mp4`, poster: `${M}/kuranderos/wirikuta-hero.jpg` },
     etiqueta: 'Propio',
     // enlace: pendiente de la URL en vivo de Wirikuta
   },
