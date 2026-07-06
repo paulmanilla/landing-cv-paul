@@ -126,6 +126,20 @@ function Tarjeta({ p, i }: { p: ProyectoDestacado; i: number }) {
             <Chip key={s}>{s}</Chip>
           ))}
         </div>
+
+        {p.enlace && (
+          <a
+            href={p.enlace}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-oro/40 px-5 py-2.5 text-sm font-medium text-oro transition-colors hover:border-oro hover:bg-oro/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-oro/70"
+          >
+            Ver el proyecto en vivo
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+              <path d="M7 17L17 7M17 7H8M17 7v9" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+        )}
       </div>
     </article>
   );

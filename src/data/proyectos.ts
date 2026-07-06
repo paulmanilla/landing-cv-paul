@@ -79,6 +79,7 @@ export const DESTACADOS: ProyectoDestacado[] = [
     // mockup: video del tour de la app cambiando de deidad (Xochipilli → Mictlantecuhtli → Tláloc…)
     mockup: { tipo: 'telefono', src: `${M}/tlaltipac/app-swap.mp4`, poster: `${M}/tlaltipac/app-home.jpg` },
     etiqueta: 'Propio · en producción',
+    enlace: 'https://tlaltipac.vercel.app',
   },
   {
     id: 'chuen',
@@ -97,6 +98,7 @@ export const DESTACADOS: ProyectoDestacado[] = [
     stack: ['Astro', 'Stripe', 'Higgsfield'],
     media: { tipo: 'video', src: `${M}/ombu/personaje-aru.mp4`, poster: `${M}/ombu/personaje-aru.jpg` },
     etiqueta: 'Cliente',
+    enlace: 'https://ombu-primary.vercel.app',
   },
   {
     id: 'redes',
@@ -129,6 +131,16 @@ export const DESTACADOS: ProyectoDestacado[] = [
     // Sitio scroll-cinemático del chocolate de hongos (kuranderos-scroll), el más reciente
     media: { tipo: 'video', src: `${M}/kuranderos/hongos-scroll.mp4`, poster: `${M}/kuranderos/hongos-scroll.jpg` },
     etiqueta: 'Propio',
+  },
+  {
+    id: 'wirikuta',
+    nombre: 'Kuranderos · Wirikuta',
+    tagline: 'Medicina ancestral que resuena',
+    descripcion: 'Sitio scroll-cinemático con tienda: dirección de arte y motion, calmado y ceremonial.',
+    stack: ['Next.js', 'Framer Motion', 'GSAP'],
+    media: { tipo: 'video', src: `${M}/kuranderos/wirikuta.mp4`, poster: `${M}/kuranderos/wirikuta.jpg` },
+    etiqueta: 'Propio',
+    // enlace: pendiente de la URL en vivo de Wirikuta
   },
 ];
 

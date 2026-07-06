@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import Preloader from './sections/Preloader';
 import Nav from './sections/Nav';
 import Hero from './sections/Hero';
 import Stats from './sections/Stats';
@@ -49,6 +50,7 @@ export default function App() {
 
   return (
     <div ref={raiz} className="relative">
+      <Preloader />
       <Nav />
       <main>
         <Hero />
