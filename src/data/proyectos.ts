@@ -134,11 +134,11 @@ export const DESTACADOS: ProyectoDestacado[] = [
   },
   {
     id: 'wirikuta',
-    nombre: 'Kuranderos · Wirikuta',
-    tagline: 'Medicina ancestral que resuena',
-    descripcion: 'Sitio scroll-cinemático con tienda: dirección de arte y motion, calmado y ceremonial.',
+    nombre: 'Wirikuta',
+    tagline: 'Retiro ancestral al desierto sagrado',
+    descripcion: 'Landing inmersiva para un retiro ceremonial (Casa Bufo): dirección de arte, motion y sonido.',
     stack: ['Next.js', 'Framer Motion', 'GSAP'],
-    // Hero real del sitio (grabado del proyecto Kuranderos), no un asset suelto
+    // Hero real del sitio (grabado del proyecto Casa Bufo), no un asset suelto
     media: { tipo: 'video', src: `${M}/kuranderos/wirikuta-hero.mp4`, poster: `${M}/kuranderos/wirikuta-hero.jpg` },
     etiqueta: 'Propio',
     // enlace: pendiente de la URL en vivo de Wirikuta
