@@ -17,14 +17,17 @@ export default function Preloader() {
   const [fase, setFase] = useState<'cargando' | 'listo' | 'fin'>('cargando');
   const progRef = useRef(0);
 
-  // Bloquea el scroll mientras el preloader cubre la página.
+  // Bloquea el scroll SOLO mientras el preloader es visible. Va ligado a `visible`
+  // (no a []): el componente nunca se desmonta, así que hay que SOLTAR el body al
+  // ocultarse — si no, el scroll táctil de iPad queda bloqueado para siempre.
   useEffect(() => {
+    if (!visible) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = prev;
     };
-  }, []);
+  }, [visible]);
 
   // Motor del progreso: sube orgánico y se completa al `load` (o a los 2.4 s tope).
   useEffect(() => {
@@ -82,7 +85,7 @@ export default function Preloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] grid place-items-center bg-tinta"
+          className="pointer-events-none fixed inset-0 z-[100] grid place-items-center bg-tinta"
           aria-hidden
         >
           <div className="relative grid h-52 w-52 place-items-center">
