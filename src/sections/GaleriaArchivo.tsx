@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { gsap } from '../lib/gsap';
 import { IMAGENES, VIDEOS, PROYECTOS } from '../data/galeria';
 import { useGaleriaAbierta, cerrarGaleria } from '../lib/galeria-route';
+import { pausarScroll } from '../lib/smooth';
 
 // Constantes fieles al STUDIO 3D archive (app de referencia).
 const N = 84;
@@ -56,6 +57,20 @@ export default function GaleriaArchivo() {
   const [filtro, setFiltro] = useState('todos');
   const [active, setActive] = useState(0);
   const [expandido, setExpandido] = useState<Card | null>(null);
+  // Medidas del viewport: las etiquetas se colocan a partir de la geometría REAL
+  // del anillo (no de porcentajes fijos), si no se encimaban o se cortaban.
+  const [vp, setVp] = useState({ w: 1440, h: 900 });
+  /**
+   * Índice que REALMENTE se muestra en el centro. Va detrás de `active` con un
+   * pequeño retardo: al girar, la selección cambia cada ~90ms y si le pasáramos
+   * cada cambio al crossfade, éste se saturaba y se quedaba congelado en la
+   * primera imagen (era el bug de "el preview no cambia").
+   */
+  const [mostrado, setMostrado] = useState(0);
+  useEffect(() => {
+    const t = setTimeout(() => setMostrado(active), 130);
+    return () => clearTimeout(t);
+  }, [active]);
 
   const sceneRef = useRef<HTMLDivElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
@@ -71,6 +86,33 @@ export default function GaleriaArchivo() {
   // Al cerrar la galería, olvida el visor abierto (o reabre sobre un lightbox viejo).
   useEffect(() => {
     if (!abierto) setExpandido(null);
+  }, [abierto]);
+
+  /**
+   * Viewport VISIBLE en vivo. Usa visualViewport, no innerHeight: en Safari de
+   * iPad la barra del navegador aparece/desaparece y con `fixed inset-0` la barra
+   * inferior (toggles) quedaba DEBAJO del área visible → "desaparecieron los
+   * menús y no puedo salir". Midiendo el viewport visual el chrome siempre cabe.
+   */
+  useEffect(() => {
+    if (!abierto) return;
+    const vv = window.visualViewport;
+    const medir = () =>
+      setVp({
+        w: Math.round(vv?.width ?? window.innerWidth),
+        h: Math.round(vv?.height ?? window.innerHeight),
+      });
+    medir();
+    window.addEventListener('resize', medir);
+    window.addEventListener('orientationchange', medir);
+    vv?.addEventListener('resize', medir);
+    vv?.addEventListener('scroll', medir);
+    return () => {
+      window.removeEventListener('resize', medir);
+      window.removeEventListener('orientationchange', medir);
+      vv?.removeEventListener('resize', medir);
+      vv?.removeEventListener('scroll', medir);
+    };
   }, [abierto]);
 
   const imagePool = useMemo<Card[]>(
@@ -106,11 +148,33 @@ export default function GaleriaArchivo() {
   // Proyectos que tienen items del tipo activo (para etiquetas del anillo y chips de la cuadrícula).
   const proyectosTipo = useMemo(() => PROYECTOS.filter((p) => (counts[p] ?? 0) > 0), [counts]);
 
-  // Bloquear scroll del fondo + Esc cierra.
+  /**
+   * Bloqueo de scroll del fondo + Esc cierra.
+   * En iOS/iPadOS `overflow:hidden` en el body NO detiene el scroll táctil: el
+   * arrastre se filtraba a la página, la pantalla "brincaba" y Safari colapsaba
+   * su barra. La única forma fiable es FIJAR el body (position:fixed) guardando
+   * la posición del scroll, y restaurarla al cerrar. También hay que parar Lenis.
+   */
   useEffect(() => {
     if (!abierto) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const y = window.scrollY;
+    const b = document.body.style;
+    const previo = {
+      overflow: b.overflow,
+      position: b.position,
+      top: b.top,
+      left: b.left,
+      right: b.right,
+      width: b.width,
+    };
+    b.overflow = 'hidden';
+    b.position = 'fixed';
+    b.top = `-${y}px`;
+    b.left = '0';
+    b.right = '0';
+    b.width = '100%';
+    pausarScroll(true);
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       // Esc cierra primero el visor expandido; si no hay, cierra la galería.
@@ -119,7 +183,14 @@ export default function GaleriaArchivo() {
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = prev;
+      b.overflow = previo.overflow;
+      b.position = previo.position;
+      b.top = previo.top;
+      b.left = previo.left;
+      b.right = previo.right;
+      b.width = previo.width;
+      pausarScroll(false);
+      window.scrollTo(0, y); // volver exactamente a donde estaba
       window.removeEventListener('keydown', onKey);
     };
   }, [abierto]);
@@ -180,6 +251,13 @@ export default function GaleriaArchivo() {
     let downX = 0;
     let downY = 0;
     let arrastro = false; // ¿hubo desplazamiento? (distingue clic de drag)
+    // Última posición conocida del puntero: el anillo sigue girando por inercia
+    // aunque el mouse esté quieto, así que hay que re-resolver por frame (si no,
+    // la card elevada se queda atrás y parece que "falla").
+    let ptrX = -1;
+    let ptrY = -1;
+    let tactil = false; // en touch no hay hover: manda la card del frente
+    let frenteIdx = 0;
 
     const applyGallery = () => {
       par.x += (par.tx - par.x) * 0.06;
@@ -187,33 +265,8 @@ export default function GaleriaArchivo() {
       gallery.style.transform = `rotateX(${par.y * 0.4}deg) rotateY(${par.x * 0.4}deg) scale(${RING_SCALE})`;
     };
 
-    const tick = () => {
-      s.cur += (s.target - s.cur) * 0.06;
-      for (let i = 0; i < N; i++) {
-        const el = itemRefs.current[i];
-        if (!el) continue;
-        const a = (i * INC - 90 + s.cur) * DEG;
-        const yr = radius * Math.sin(a);
-        const x = radius * Math.cos(a);
-        const y = yr * cosT;
-        const zz = yr * sinT;
-        // Giro en el eje vertical → efecto 3D coverflow; más fuerte al frente (profundidad).
-        const t = Math.max(0, zz / maxZ); // 0 atrás · 1 al frente
-        const ry = i === activeRef.current ? 0 : -(x / radius) * (30 + 26 * t);
-        el.style.transform = `translate3d(${x}px, ${y}px, ${zz}px) rotateY(${ry}deg) translate(-50%, -50%)`;
-        el.style.opacity = String(i === activeRef.current ? 1 : 0.4 + 0.6 * ((zz / maxZ + 1) / 2));
-        el.style.zIndex = String(i === activeRef.current ? 9999 : 1000 + Math.round(zz));
-      }
-      applyGallery();
-      dot.x += (dot.tx - dot.x) * 0.2;
-      dot.y += (dot.ty - dot.y) * 0.2;
-      if (dotRef.current) dotRef.current.style.transform = `translate(${dot.x}px, ${dot.y}px) translate(-50%, -50%)`;
-    };
-    gsap.ticker.add(tick);
-
-    // Hover → card más cercana bajo el puntero define el centro.
-    let raf = 0;
-    // Hit-test 3D: devuelve el índice de la card cuyo centro está más cerca del punto.
+    // Hit-test 3D: índice de la card cuyo centro está más cerca del punto.
+    let lastResolve = 0;
     const resolveIndex = (px: number, py: number) => {
       const stack = document.elementsFromPoint(px, py);
       let best = -1;
@@ -232,15 +285,59 @@ export default function GaleriaArchivo() {
       }
       return best;
     };
-    const resolveActive = (px: number, py: number) => {
-      const b = resolveIndex(px, py);
-      if (b >= 0) setActive(b);
-    };
 
-    let lastResolve = 0;
+    const tick = () => {
+      s.cur += (s.target - s.cur) * 0.06;
+      let maxFrente = -Infinity;
+      for (let i = 0; i < N; i++) {
+        const el = itemRefs.current[i];
+        if (!el) continue;
+        const a = (i * INC - 90 + s.cur) * DEG;
+        const yr = radius * Math.sin(a);
+        const x = radius * Math.cos(a);
+        const y = yr * cosT;
+        const zz = yr * sinT;
+        // card más al frente = la que "toca" el centro (selección en touch)
+        if (zz > maxFrente) {
+          maxFrente = zz;
+          frenteIdx = i;
+        }
+        // Giro en el eje vertical → efecto 3D coverflow; más fuerte al frente (profundidad).
+        const t = Math.max(0, zz / maxZ); // 0 atrás · 1 al frente
+        const ry = i === activeRef.current ? 0 : -(x / radius) * (30 + 26 * t);
+        el.style.transform = `translate3d(${x}px, ${y}px, ${zz}px) rotateY(${ry}deg) translate(-50%, -50%)`;
+        el.style.opacity = String(i === activeRef.current ? 1 : 0.4 + 0.6 * ((zz / maxZ + 1) / 2));
+        el.style.zIndex = String(i === activeRef.current ? 9999 : 1000 + Math.round(zz));
+      }
+      applyGallery();
+      dot.x += (dot.tx - dot.x) * 0.2;
+      dot.y += (dot.ty - dot.y) * 0.2;
+      if (dotRef.current) dotRef.current.style.transform = `translate(${dot.x}px, ${dot.y}px) translate(-50%, -50%)`;
+
+      // Selección continua (throttled): con mouse sigue al cursor aunque el anillo
+      // gire solo; en touch (sin hover) manda la card del frente, así al arrastrar
+      // en el iPad el centro va cambiando y se ve cuál está seleccionada.
+      const ahora = performance.now();
+      if (ahora - lastResolve > 90 && !expandidoRef.current) {
+        lastResolve = ahora;
+        if (tactil || ptrX < 0) {
+          if (frenteIdx !== activeRef.current) setActive(frenteIdx);
+        } else {
+          const b = resolveIndex(ptrX, ptrY);
+          if (b >= 0 && b !== activeRef.current) setActive(b);
+        }
+      }
+    };
+    gsap.ticker.add(tick);
+
+    // onMove solo REGISTRA el puntero; quien resuelve la selección es el tick
+    // (así sigue actualizando aunque el mouse esté quieto y el anillo gire).
     const onMove = (e: PointerEvent) => {
       dot.tx = e.clientX;
       dot.ty = e.clientY;
+      ptrX = e.clientX;
+      ptrY = e.clientY;
+      if (e.pointerType && e.pointerType !== 'mouse') tactil = true;
       par.tx = (e.clientX / window.innerWidth - 0.5) * PARALLAX * 2;
       par.ty = (e.clientY / window.innerHeight - 0.5) * PARALLAX;
       if (dragging) {
@@ -248,17 +345,6 @@ export default function GaleriaArchivo() {
         if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) arrastro = true;
       }
       lastX = e.clientX;
-      // Throttle del hit-testing 3D (elementsFromPoint es caro) → evita jank.
-      const now = performance.now();
-      if (now - lastResolve > 100 && !raf) {
-        lastResolve = now;
-        const cx = e.clientX;
-        const cy = e.clientY;
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          resolveActive(cx, cy);
-        });
-      }
     };
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -270,6 +356,7 @@ export default function GaleriaArchivo() {
       downX = e.clientX;
       downY = e.clientY;
       arrastro = false;
+      if (e.pointerType && e.pointerType !== 'mouse') tactil = true;
     };
     const onUp = () => {
       // Clic sin arrastre → expande la card BAJO el punto de contacto (síncrono,
@@ -282,32 +369,86 @@ export default function GaleriaArchivo() {
       dragging = false;
     };
 
+    // iOS: además de touch-action, hay que cancelar el touchmove para que Safari
+    // no arrastre la página ni colapse su barra al girar el anillo.
+    const onTouchMove = (e: TouchEvent) => e.preventDefault();
+
     scene.addEventListener('wheel', onWheel, { passive: false });
+    scene.addEventListener('touchmove', onTouchMove, { passive: false });
     scene.addEventListener('pointerdown', onDown);
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
 
     return () => {
       gsap.ticker.remove(tick);
-      if (raf) cancelAnimationFrame(raf);
       scene.removeEventListener('wheel', onWheel);
+      scene.removeEventListener('touchmove', onTouchMove);
       scene.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
     };
   }, [abierto, vista, filtro, cards]);
 
-  // Posiciones de las etiquetas de categoría alrededor de la elipse (solo proyectos con items del tipo).
-  const labels = useMemo(
-    () =>
-      proyectosTipo.map((p, i) => {
-        const a = (-90 + (i / proyectosTipo.length) * 360) * DEG;
-        return { p, x: 50 + 47 * Math.cos(a), y: 43 + 39 * Math.sin(a) };
-      }),
-    [proyectosTipo]
-  );
+  /**
+   * Caja real que ocupa el anillo en pantalla. Antes las etiquetas usaban
+   * porcentajes fijos (47% / 39%) y eso fallaba por los dos lados: horizontalmente
+   * quedaban MÁS lejos que el anillo (se cortaban en iPad) y verticalmente MÁS
+   * cerca (se encimaban con las cards de abajo, que la perspectiva agranda ~25%).
+   */
+  const ring = useMemo(() => {
+    const radius = Math.min(vp.w * 0.36, vp.h * 0.62);
+    const cosT = Math.cos(TILT * DEG);
+    const sinT = Math.sin(TILT * DEG);
+    const maxZ = radius * sinT * RING_SCALE;
+    const cx = vp.w / 2;
+    const cy = vp.h * 0.41; // el anillo vive en top-[41%]
+    const persp = (z: number) => PERSPECTIVE / (PERSPECTIVE - z); // z>0 = al frente = más grande
+    const medioAlto = radius * cosT * RING_SCALE;
+    const cardH = 92 * RING_SCALE;
+    const cardW = 54 * RING_SCALE;
+    return {
+      cx,
+      cy,
+      // extremos laterales: ahí z≈0, la perspectiva no escala
+      halfW: radius * RING_SCALE + cardW / 2,
+      // arriba las cards están al fondo (encogen); abajo al frente (crecen, y la activa ×1.5)
+      top: cy - (medioAlto + cardH / 2) * persp(-maxZ),
+      bottom: cy + (medioAlto + (cardH / 2) * 1.5) * persp(maxZ),
+    };
+  }, [vp]);
 
-  const activo = cards[active] ?? cards[0];
+  // Etiquetas sobre una elipse que envuelve al anillo con holgura, nunca encima.
+  const labels = useMemo(() => {
+    const n = proyectosTipo.length || 1;
+    // Holgura lateral: aprovecha el espacio libre que quede a los lados (en
+    // pantallas anchas el anillo lo limita el ALTO, así que sobra mucho a los lados),
+    // pero sin pasarse: hay que dejar sitio para que quepa el nombre más largo.
+    const libre = vp.w / 2 - ring.halfW;
+    const gapX = Math.max(26, Math.min(96, libre * 0.5));
+    const ANCHO_TEXTO = 165; // reserva para "Web cinematográfica (3)"
+    const rx = Math.min(ring.halfW + gapX, Math.max(ring.halfW + 26, vp.w / 2 - ANCHO_TEXTO));
+    const medio = (ring.top + ring.bottom) / 2;
+    const ry = (ring.bottom - ring.top) / 2 + 30;
+    return proyectosTipo.map((p, i) => {
+      const a = (-90 + (i / n) * 360) * DEG;
+      const cos = Math.cos(a);
+      return {
+        p,
+        x: ring.cx + rx * cos,
+        y: medio + ry * Math.sin(a),
+        // el lado decide hacia dónde crece el texto para que no se salga de pantalla
+        lado: cos < -0.25 ? ('izq' as const) : cos > 0.25 ? ('der' as const) : ('centro' as const),
+      };
+    });
+  }, [proyectosTipo, ring, vp]);
+
+  // En pantallas angostas la elipse no cabe: las etiquetas pasan a una fila de chips.
+  const etiquetasEnFila = vp.w < 700;
+
+  // El centro usa el índice retardado; el resto (elevación) usa `active` al instante.
+  const activo = cards[mostrado] ?? cards[active] ?? cards[0];
 
   return (
     <AnimatePresence>
@@ -318,12 +459,25 @@ export default function GaleriaArchivo() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
-          className="fixed inset-0 z-[70] overflow-hidden"
-          style={{ background: BG, color: INK, fontFamily: 'var(--font-sans, Inter, sans-serif)' }}
+          className="fixed left-0 top-0 z-[70] overflow-hidden"
+          style={{
+            background: BG,
+            color: INK,
+            fontFamily: 'var(--font-sans, Inter, sans-serif)',
+            overscrollBehavior: 'none',
+            WebkitOverflowScrolling: 'auto',
+            // Alto = viewport VISIBLE (no 100vh): así la barra de Safari en iPad
+            // nunca tapa el chrome inferior y siempre se puede salir.
+            width: '100%',
+            height: vp.h ? `${vp.h}px` : '100dvh',
+          }}
           aria-label="Archivo de trabajo"
         >
           {/* Chrome superior (degradado inocuo en anillo; separa los controles al scrollear la cuadrícula) */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-40 flex items-start justify-between bg-gradient-to-b from-[#f4f3f1] via-[#f4f3f1]/85 to-transparent px-6 py-5 pb-10 sm:px-10">
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 z-40 flex items-start justify-between bg-gradient-to-b from-[#f4f3f1] via-[#f4f3f1]/85 to-transparent px-6 py-5 pb-10 sm:px-10"
+            style={{ paddingTop: 'calc(1.25rem + env(safe-area-inset-top, 0px))' }}
+          >
             <div className="pointer-events-auto">
               <span className="text-sm font-semibold tracking-tight" style={{ color: INK }}>
                 Paul Manilla
@@ -334,8 +488,8 @@ export default function GaleriaArchivo() {
               type="button"
               onClick={cerrarGaleria}
               aria-label="Cerrar"
-              className="pointer-events-auto grid h-9 w-9 place-items-center rounded-full transition-colors hover:bg-black/5"
-              style={{ border: `1px solid ${MUTED}66`, color: INK }}
+              className="pointer-events-auto grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-black/5"
+              style={{ border: `1px solid ${MUTED}66`, color: INK, background: `${BG}cc` }}
             >
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
                 <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
@@ -346,32 +500,80 @@ export default function GaleriaArchivo() {
           {/* ---- VISTA ANILLO (imágenes o video) ---- */}
           {vista === 'anillo' && (
             <>
-              {/* Etiquetas de categoría */}
-              <div className="pointer-events-none absolute inset-0 z-20">
-                {labels.map((l) => (
-                  <button
-                    key={l.p}
-                    type="button"
-                    onClick={() => setFiltro(filtro === l.p ? 'todos' : l.p)}
-                    className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[13px] transition-opacity hover:opacity-100"
-                    style={{
-                      left: `${l.x}%`,
-                      top: `${l.y}%`,
-                      color: INK,
-                      opacity: filtro === l.p ? 1 : 0.8,
-                      fontWeight: filtro === l.p ? 600 : 400,
-                    }}
-                  >
-                    <span className={filtro === l.p ? 'underline underline-offset-4' : ''}>{l.p}</span>
-                    <sup className="ml-0.5" style={{ color: MUTED }}>
-                      ({counts[l.p] ?? 0})
-                    </sup>
-                  </button>
-                ))}
-              </div>
+              {/* Etiquetas de categoría — z-50 para quedar SIEMPRE sobre las cards */}
+              {etiquetasEnFila ? (
+                /* Pantalla angosta: fila de chips deslizable (la elipse no cabe) */
+                <div className="pointer-events-none absolute inset-x-0 top-16 z-50 px-3">
+                  <div className="pointer-events-auto flex gap-3 overflow-x-auto pb-1 text-[13px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                    {labels.map((l) => (
+                      <button
+                        key={l.p}
+                        type="button"
+                        onClick={() => setFiltro(filtro === l.p ? 'todos' : l.p)}
+                        className="shrink-0 whitespace-nowrap"
+                        style={{
+                          color: INK,
+                          opacity: filtro === l.p ? 1 : 0.75,
+                          fontWeight: filtro === l.p ? 600 : 400,
+                        }}
+                      >
+                        <span className={filtro === l.p ? 'underline underline-offset-4' : ''}>{l.p}</span>
+                        <sup className="ml-0.5" style={{ color: MUTED }}>
+                          ({counts[l.p] ?? 0})
+                        </sup>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="pointer-events-none absolute inset-0 z-50">
+                  {labels.map((l) => {
+                    // Izquierda: el texto crece hacia la izquierda (anclado por su borde derecho).
+                    // Derecha: crece hacia la derecha. Así los nombres largos nunca se salen.
+                    const pos =
+                      l.lado === 'izq'
+                        ? { right: `${Math.max(8, vp.w - l.x)}px`, textAlign: 'right' as const }
+                        : l.lado === 'der'
+                          ? { left: `${Math.min(vp.w - 8, l.x)}px`, textAlign: 'left' as const }
+                          : { left: `${l.x}px`, transform: 'translateX(-50%)' };
+                    return (
+                      <button
+                        key={l.p}
+                        type="button"
+                        onClick={() => setFiltro(filtro === l.p ? 'todos' : l.p)}
+                        className="pointer-events-auto absolute max-w-[26vw] text-[13px] leading-tight transition-opacity hover:opacity-100"
+                        style={{
+                          ...pos,
+                          top: `${l.y}px`,
+                          marginTop: '-0.6em',
+                          color: INK,
+                          opacity: filtro === l.p ? 1 : 0.8,
+                          fontWeight: filtro === l.p ? 600 : 400,
+                        }}
+                      >
+                        <span className={filtro === l.p ? 'underline underline-offset-4' : ''}>{l.p}</span>
+                        <sup className="ml-0.5" style={{ color: MUTED }}>
+                          ({counts[l.p] ?? 0})
+                        </sup>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               {/* Escena 3D */}
-              <div ref={sceneRef} className="absolute inset-0" style={{ perspective: `${PERSPECTIVE}px`, cursor: 'none' }}>
+              {/* touchAction:'none' = el navegador NO se queda el gesto; el arrastre
+                  gira el anillo en vez de scrollear la página (bug del iPad). */}
+              <div
+                ref={sceneRef}
+                className="absolute inset-0 touch-none"
+                style={{
+                  perspective: `${PERSPECTIVE}px`,
+                  cursor: 'none',
+                  touchAction: 'none',
+                  overscrollBehavior: 'none',
+                }}
+              >
                 <div ref={galleryRef} className="absolute left-1/2 top-[41%] h-0 w-0" style={{ transformStyle: 'preserve-3d' }}>
                   {cards.map((c, i) => (
                     <div
@@ -403,16 +605,18 @@ export default function GaleriaArchivo() {
 
               {/* Centro: proyecto enfocado (video se reproduce; imagen fija) */}
               <div
-                className="pointer-events-none absolute left-1/2 top-[36%] z-30 -translate-x-1/2 -translate-y-1/2 text-center"
+                className="pointer-events-none absolute left-1/2 top-[36%] z-30 grid -translate-x-1/2 -translate-y-1/2 grid-cols-1 grid-rows-1 text-center"
                 style={{ width: 'clamp(216px, 30vw, 360px)' }}
               >
-                <AnimatePresence mode="wait">
+                {/* Sin mode="wait": con cambios rápidos se bloqueaba y congelaba el preview */}
+                <AnimatePresence initial={false}>
                   <motion.div
                     key={activo?.src}
+                    className="col-start-1 row-start-1"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25 }}
+                    transition={{ duration: 0.22 }}
                   >
                     <div
                       className="mx-auto overflow-hidden"
@@ -455,8 +659,11 @@ export default function GaleriaArchivo() {
             </div>
           )}
 
-          {/* Chrome inferior */}
-          <div className="absolute inset-x-0 bottom-0 z-40 flex items-end justify-between bg-gradient-to-t from-[#f4f3f1] via-[#f4f3f1]/85 to-transparent px-6 py-5 pt-10 sm:px-10">
+          {/* Chrome inferior — z-[85] para quedar SOBRE el visor expandido también */}
+          <div
+            className="absolute inset-x-0 bottom-0 z-40 flex items-end justify-between bg-gradient-to-t from-[#f4f3f1] via-[#f4f3f1]/85 to-transparent px-6 py-5 pt-10 sm:px-10"
+            style={{ paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))' }}
+          >
             {/* Estado del filtro (izquierda) — solo en anillo; la cuadrícula es general */}
             {vista === 'anillo' ? (
               <span className="text-[13px]" style={{ color: filtro === 'todos' ? MUTED : INK }}>
@@ -507,12 +714,15 @@ export default function GaleriaArchivo() {
                 className="fixed inset-0 z-[80] flex flex-col bg-black/92 backdrop-blur-md"
                 style={{ cursor: 'auto' }}
               >
-                <div className="flex justify-end p-4">
+                <div
+                  className="flex justify-end p-4"
+                  style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top, 0px))' }}
+                >
                   <button
                     type="button"
                     onClick={() => setExpandido(null)}
                     aria-label="Cerrar"
-                    className="grid h-10 w-10 place-items-center rounded-full border border-white/25 text-white/85 transition-colors hover:bg-white/10"
+                    className="grid h-12 w-12 place-items-center rounded-full border border-white/25 bg-black/40 text-white/90 transition-colors hover:bg-white/10"
                   >
                     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
                       <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />

@@ -20,6 +20,17 @@ export function initSmoothScroll(): void {
   gsap.ticker.lagSmoothing(0);
 }
 
+/**
+ * Pausa/reanuda el scroll suave. Necesario con overlays a pantalla completa
+ * (la galería): si Lenis sigue vivo, en iPad el arrastre se filtra a la página
+ * de atrás y la pantalla "brinca" y colapsa la barra de Safari.
+ */
+export function pausarScroll(pausar: boolean): void {
+  if (!lenis) return;
+  if (pausar) lenis.stop();
+  else lenis.start();
+}
+
 /** Navegación por anclas que respeta el scroll suave (y los pines de ScrollTrigger). */
 export function scrollToId(id: string): void {
   const el = document.getElementById(id);
