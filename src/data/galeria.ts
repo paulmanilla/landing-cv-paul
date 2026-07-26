@@ -137,6 +137,13 @@ export const IMAGENES: ItemGaleria[] = [
   { tipo: 'imagen', src: `${G}/img/tlapp-carta.jpg`, titulo: 'Tlaltipac App', nota: 'Carta de deidad' },
   { tipo: 'imagen', src: `${G}/img/juego-menu.jpg`, titulo: 'Ruta de Protección', nota: 'Menú del juego' },
   { tipo: 'imagen', src: `${G}/img/paul-retrato.jpg`, titulo: 'Paul Manilla', nota: 'Retrato ilustrado' },
+
+  // --- Landucci Pizza: app de venta en producción (landucci-pizza.vercel.app) ---
+  // El mockup va primero: es la pieza que resume el proyecto de un golpe.
+  { tipo: 'imagen', src: `${G}/img/landucci-mockup.jpg`, titulo: 'Landucci Pizza', nota: 'App de pedidos · mockup' },
+  { tipo: 'imagen', src: `${G}/img/landucci-detalle.jpg`, titulo: 'Landucci Pizza', nota: 'Arma tu pizza' },
+  { tipo: 'imagen', src: `${G}/img/landucci-hero.jpg`, titulo: 'Landucci Pizza', nota: 'Hero a la leña' },
+  { tipo: 'imagen', src: `${G}/img/landucci-tablero.jpg`, titulo: 'Landucci Pizza', nota: 'Tablero del dueño' },
 ];
 
 /** Item plano para el anillo/archivo y la cuadrícula. */
