@@ -29,18 +29,27 @@ export const VIDEOS: ItemGaleria[] = [
   { tipo: 'video', src: `${G}/vid/xochipilli.mp4`, poster: `${G}/vid/xochipilli.jpg`, titulo: 'Tlaltipac', nota: 'Xochipilli · dios de la música' },
   { tipo: 'video', src: `${G}/vid/auto-spot.mp4`, poster: `${G}/vid/auto-spot.jpg`, titulo: 'Spot de autos', nota: 'Comercial final' },
   { tipo: 'video', src: `${M}/chuen/lipsync.mp4`, poster: `${M}/chuen/lipsync.jpg`, titulo: 'Generador Chuen', nota: 'Lipsync · voz IA' },
+
+  // --- Lote 4 (2026-07-26): proyectos que faltaban en el portafolio ---
+  { tipo: 'video', src: `${G}/vid/vida-papa-fantasma.mp4`, poster: `${G}/vid/vida-papa-fantasma.jpg`, titulo: 'Spot de Vida', nota: 'Comercial · voz y lipsync IA' },
+  { tipo: 'video', src: `${G}/vid/tl-tlaloc.mp4`, poster: `${G}/vid/tl-tlaloc.jpg`, titulo: 'Tlaltipac', nota: 'Tláloc' },
+  { tipo: 'video', src: `${G}/vid/kur-rio-chocolate.mp4`, poster: `${G}/vid/kur-rio-chocolate.jpg`, titulo: 'Kuranderos', nota: 'Río de chocolate' },
+  // Casa Bufo = dirección de arte. Piezas sin texto de retiro, fechas ni contacto.
+  { tipo: 'video', src: `${G}/vid/cb-colibri.mp4`, poster: `${G}/vid/cb-colibri.jpg`, titulo: 'Casa Bufo', nota: 'Colibrí alebrije' },
+  { tipo: 'video', src: `${G}/vid/cb-espejo-agua.mp4`, poster: `${G}/vid/cb-espejo-agua.jpg`, titulo: 'Casa Bufo', nota: 'Espejo de agua' },
+  { tipo: 'video', src: `${G}/vid/cb-copal.mp4`, poster: `${G}/vid/cb-copal.jpg`, titulo: 'Casa Bufo', nota: 'Copal' },
 ];
 
 export const IMAGENES: ItemGaleria[] = [
   { tipo: 'imagen', src: `${G}/img/tlaltipac-quetzalcoatl.jpg`, titulo: 'Tlaltipac', nota: 'Quetzalcóatl' },
   { tipo: 'imagen', src: `${G}/img/auto-mustang.jpg`, titulo: 'Spot de autos', nota: 'Mustang' },
   { tipo: 'imagen', src: `${G}/img/ombu-terraza.jpg`, titulo: 'Ombu School', nota: 'Terraza' },
-  { tipo: 'imagen', src: `${M}/tlaltipac/arte-mictlantecuhtli.jpg`, titulo: 'Tlaltipac', nota: 'Mictlantecuhtli' },
+  { tipo: 'imagen', src: `${M}/tlaltipac/arte-mictlantecuhtli.jpg`, titulo: 'Tlaltipac', nota: 'Cartel del festival' },
   { tipo: 'imagen', src: `${M}/kuranderos/03-tienda.png`, titulo: 'Web cinematográfica', nota: 'Kuranderos · tienda' },
   { tipo: 'imagen', src: `${G}/img/agente-hermes.jpg`, titulo: 'Agentes IA', nota: 'Hermes' },
   { tipo: 'imagen', src: `${G}/img/ombu-invierno.jpg`, titulo: 'Ombu School', nota: 'Personaje · Invierno' },
   { tipo: 'imagen', src: `${G}/img/tlaltipac-tonatiuh.jpg`, titulo: 'Tlaltipac', nota: 'Tonatiuh' },
-  { tipo: 'imagen', src: `${G}/img/auto-trex.jpg`, titulo: 'Spot de autos', nota: 'T-Rex' },
+  { tipo: 'imagen', src: `${G}/img/auto-trex.jpg`, titulo: 'Spot de autos', nota: 'T-Rex en la ciudad' },
   { tipo: 'imagen', src: `${M}/motor/proyectos.jpg`, titulo: 'Motor Agéntico', nota: 'Panel de proyectos' },
   { tipo: 'imagen', src: `${G}/img/ombu-patio.jpg`, titulo: 'Ombu School', nota: 'Patio' },
   { tipo: 'imagen', src: `${M}/redes/campana-universidad.jpg`, titulo: 'Agente de Redes', nota: 'Campaña' },
@@ -51,7 +60,7 @@ export const IMAGENES: ItemGaleria[] = [
   { tipo: 'imagen', src: `${G}/img/tlaltipac-huitzilopochtli.jpg`, titulo: 'Tlaltipac', nota: 'Huitzilopochtli' },
   { tipo: 'imagen', src: `${M}/kuranderos/04-reveal.png`, titulo: 'Web cinematográfica', nota: 'Footer reveal' },
   { tipo: 'imagen', src: `${G}/img/agente-dali.jpg`, titulo: 'Agentes IA', nota: 'Dalí' },
-  { tipo: 'imagen', src: `${G}/img/ombu-aru.jpg`, titulo: 'Ombu School', nota: 'Personaje Aru' },
+  { tipo: 'imagen', src: `${G}/img/ombu-aru.jpg`, titulo: 'Ombu School', nota: 'Aru · diseño de personaje' },
   { tipo: 'imagen', src: `${M}/motor/roi.jpg`, titulo: 'Motor Agéntico', nota: 'ROI' },
   { tipo: 'imagen', src: `${G}/img/tlaltipac-chalchiuhtlicue.jpg`, titulo: 'Tlaltipac', nota: 'Chalchiuhtlicue' },
   { tipo: 'imagen', src: `${M}/ombu/sitio-fiestas.jpg`, titulo: 'Ombu School', nota: 'Reserva de fiestas' },
@@ -85,7 +94,6 @@ export const IMAGENES: ItemGaleria[] = [
   { tipo: 'imagen', src: `${G}/img/ombu-otono.jpg`, titulo: 'Ombu School', nota: 'Personaje · Otoño' },
   { tipo: 'imagen', src: `${G}/img/ombu-yvy.jpg`, titulo: 'Ombu School', nota: 'Personaje Yvy' },
   { tipo: 'imagen', src: `${G}/img/ombu-ombi.jpg`, titulo: 'Ombu School', nota: 'Personaje Ombi' },
-  { tipo: 'imagen', src: `${G}/img/ombu-aru2.jpg`, titulo: 'Ombu School', nota: 'Personaje Aru' },
 
   // --- Lote 3: Agentes IA, Chuen, Spot de autos ---
   { tipo: 'imagen', src: `${G}/img/ai-ada.jpg`, titulo: 'Agentes IA', nota: 'Ada' },
@@ -107,8 +115,28 @@ export const IMAGENES: ItemGaleria[] = [
   { tipo: 'imagen', src: `${G}/img/ch-portal.jpg`, titulo: 'Generador Chuen', nota: 'Portal' },
 
   { tipo: 'imagen', src: `${G}/img/auto-mujer.jpg`, titulo: 'Spot de autos', nota: 'Mujer' },
-  { tipo: 'imagen', src: `${G}/img/auto-trex2.jpg`, titulo: 'Spot de autos', nota: 'T-Rex' },
+  { tipo: 'imagen', src: `${G}/img/auto-trex2.jpg`, titulo: 'Spot de autos', nota: 'Morph · piezas al aire' },
   { tipo: 'imagen', src: `${G}/img/auto-ciudad.jpg`, titulo: 'Spot de autos', nota: 'Ciudad' },
+
+  // --- Lote 4 (2026-07-26): proyectos que faltaban en el portafolio ---
+  // Herramientas que generan leads (cambia el registro: no solo diseño, producto)
+  { tipo: 'imagen', src: `${G}/img/fs-calculadora-isr.jpg`, titulo: 'Funnel de seguros', nota: 'Calculadora de ISR' },
+  { tipo: 'imagen', src: `${G}/img/fs-retiro-ipad.jpg`, titulo: 'Calculadora de Retiro', nota: 'Dashboard en iPad' },
+  // Marca y producto de Kuranderos (antes solo aparecía como capturas de sitio)
+  { tipo: 'imagen', src: `${G}/img/kur-bombon.jpg`, titulo: 'Kuranderos', nota: 'Bombón · macro' },
+  { tipo: 'imagen', src: `${G}/img/kur-barras.jpg`, titulo: 'Kuranderos', nota: 'Barras de colores' },
+  { tipo: 'imagen', src: `${G}/img/kur-editor.jpg`, titulo: 'Kuranderos', nota: 'Editor de capas' },
+  // Casa Bufo = dirección de arte (sin texto de retiro, fechas ni contacto)
+  { tipo: 'imagen', src: `${G}/img/cb-colibri-flor.jpg`, titulo: 'Casa Bufo', nota: 'Colibrí en flor' },
+  { tipo: 'imagen', src: `${G}/img/cb-venado-fuego.jpg`, titulo: 'Casa Bufo', nota: 'Venado de fuego' },
+  { tipo: 'imagen', src: `${G}/img/cb-desierto.jpg`, titulo: 'Casa Bufo', nota: 'Desierto al amanecer' },
+  // Verticales y proyectos nuevos
+  { tipo: 'imagen', src: `${G}/img/moon-hero.jpg`, titulo: 'Moon Lashes', nota: 'Hero de marca' },
+  { tipo: 'imagen', src: `${G}/img/relevo-entrega.jpg`, titulo: 'Spot El Relevo', nota: 'La entrega' },
+  { tipo: 'imagen', src: `${G}/img/creativos-poster.jpg`, titulo: 'Generador de Creativos', nota: 'Póster editorial' },
+  { tipo: 'imagen', src: `${G}/img/tlapp-carta.jpg`, titulo: 'Tlaltipac App', nota: 'Carta de deidad' },
+  { tipo: 'imagen', src: `${G}/img/juego-menu.jpg`, titulo: 'Ruta de Protección', nota: 'Menú del juego' },
+  { tipo: 'imagen', src: `${G}/img/paul-retrato.jpg`, titulo: 'Paul Manilla', nota: 'Retrato ilustrado' },
 ];
 
 /** Item plano para el anillo/archivo y la cuadrícula. */
