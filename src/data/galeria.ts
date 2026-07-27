@@ -144,6 +144,58 @@ export const IMAGENES: ItemGaleria[] = [
   { tipo: 'imagen', src: `${G}/img/landucci-detalle.jpg`, titulo: 'Landucci Pizza', nota: 'Arma tu pizza' },
   { tipo: 'imagen', src: `${G}/img/landucci-hero.jpg`, titulo: 'Landucci Pizza', nota: 'Hero a la leña' },
   { tipo: 'imagen', src: `${G}/img/landucci-tablero.jpg`, titulo: 'Landucci Pizza', nota: 'Tablero del dueño' },
+  // --- Lote 5 (2026-07-27): mas material para los proyectos flacos ---
+  // Landucci Pizza
+  { tipo: 'imagen', src: `${G}/img/landucci-margarita-clasica.jpg`, titulo: 'Landucci Pizza', nota: 'Margarita clasica' },
+  { tipo: 'imagen', src: `${G}/img/landucci-dasha-pepperoni.jpg`, titulo: 'Landucci Pizza', nota: 'Dasha pepperoni' },
+  { tipo: 'imagen', src: `${G}/img/landucci-blanquita-base-ricotta.jpg`, titulo: 'Landucci Pizza', nota: 'Blanquita base ricotta' },
+  { tipo: 'imagen', src: `${G}/img/landucci-mily-pesto-verde.jpg`, titulo: 'Landucci Pizza', nota: 'Mily pesto verde' },
+  { tipo: 'imagen', src: `${G}/img/landucci-diana-postre-fresas.jpg`, titulo: 'Landucci Pizza', nota: 'Diana postre fresas' },
+  // Tlaltipac App
+  { tipo: 'imagen', src: `${G}/img/tla-carta-deidad-web.jpg`, titulo: 'Tlaltipac App', nota: 'Carta deidad web' },
+  { tipo: 'imagen', src: `${G}/img/tla-reproductor-movil-glass.jpg`, titulo: 'Tlaltipac App', nota: 'Reproductor movil glass' },
+  { tipo: 'imagen', src: `${G}/img/tla-reverso-de-carta.jpg`, titulo: 'Tlaltipac App', nota: 'Reverso de carta' },
+  { tipo: 'imagen', src: `${G}/img/tla-carta-ehecatl.jpg`, titulo: 'Tlaltipac App', nota: 'Carta Ehecatl' },
+  { tipo: 'imagen', src: `${G}/img/tla-carta-tezcatlipoca.jpg`, titulo: 'Tlaltipac App', nota: 'Carta Tezcatlipoca' },
+  { tipo: 'imagen', src: `${G}/img/tla-arte-plan-ritual.jpg`, titulo: 'Tlaltipac App', nota: 'Arte plan Ritual' },
+  // Creativo · Seguros
+  { tipo: 'imagen', src: `${G}/img/cs-portada-urgencias-gmm.jpg`, titulo: 'Creativo · Seguros', nota: 'portada urgencias GMM' },
+  { tipo: 'imagen', src: `${G}/img/cs-silla-vacia-corporativo.jpg`, titulo: 'Creativo · Seguros', nota: 'silla vacia corporativo' },
+  { tipo: 'imagen', src: `${G}/img/cs-infografia-nueve-de-diez.jpg`, titulo: 'Creativo · Seguros', nota: 'infografia nueve de diez' },
+  { tipo: 'imagen', src: `${G}/img/cs-editorial-hogar-familia.jpg`, titulo: 'Creativo · Seguros', nota: 'editorial HOGAR familia' },
+  { tipo: 'imagen', src: `${G}/img/cs-editorial-meta-graduacion.jpg`, titulo: 'Creativo · Seguros', nota: 'editorial META graduacion' },
+  // Funnel de seguros
+  { tipo: 'imagen', src: `${G}/img/fs-portada-tipografica-afore.jpg`, titulo: 'Funnel de seguros', nota: 'portada tipografica AFORE' },
+  { tipo: 'imagen', src: `${G}/img/fs-barra-brecha-30-70.jpg`, titulo: 'Funnel de seguros', nota: 'barra brecha 30/70' },
+  { tipo: 'imagen', src: `${G}/img/fs-portada-patrimonio-oficina.jpg`, titulo: 'Funnel de seguros', nota: 'portada patrimonio oficina' },
+  { tipo: 'imagen', src: `${G}/img/fs-escribiendo-en-escritorio.jpg`, titulo: 'Funnel de seguros', nota: 'escribiendo en escritorio' },
+  { tipo: 'imagen', src: `${G}/img/fs-tablero-en-tablet.jpg`, titulo: 'Funnel de seguros', nota: 'tablero en tablet' },
+  { tipo: 'imagen', src: `${G}/img/fs-acceso-para-agentes.jpg`, titulo: 'Funnel de seguros', nota: 'acceso para agentes' },
+  // Calculadora de Retiro
+  { tipo: 'imagen', src: `${G}/img/cr-hero-verde-escritorio.jpg`, titulo: 'Calculadora de Retiro', nota: 'hero verde escritorio' },
+  { tipo: 'imagen', src: `${G}/img/cr-resultado-paso-dos.jpg`, titulo: 'Calculadora de Retiro', nota: 'resultado paso dos' },
+  { tipo: 'imagen', src: `${G}/img/cr-portada-afore-oscura.jpg`, titulo: 'Calculadora de Retiro', nota: 'portada AFORE oscura' },
+  { tipo: 'imagen', src: `${G}/img/cr-carta-al-futuro.jpg`, titulo: 'Calculadora de Retiro', nota: 'carta al futuro' },
+  { tipo: 'imagen', src: `${G}/img/cr-fold-olivo-movil.jpg`, titulo: 'Calculadora de Retiro', nota: 'fold olivo movil' },
+  { tipo: 'imagen', src: `${G}/img/cr-grafica-proyeccion-ahorro.jpg`, titulo: 'Calculadora de Retiro', nota: 'grafica proyeccion ahorro' },
+  // Spot El Relevo
+  { tipo: 'imagen', src: `${G}/img/rel-umbral-con-sobre.jpg`, titulo: 'Spot El Relevo', nota: 'umbral con sobre' },
+  { tipo: 'imagen', src: `${G}/img/rel-escenario-de-ballet.jpg`, titulo: 'Spot El Relevo', nota: 'escenario de ballet' },
+  { tipo: 'imagen', src: `${G}/img/rel-birrete-al-aire.jpg`, titulo: 'Spot El Relevo', nota: 'birrete al aire' },
+  { tipo: 'imagen', src: `${G}/img/rel-sala-anuncio-embarazo.jpg`, titulo: 'Spot El Relevo', nota: 'sala anuncio embarazo' },
+  { tipo: 'imagen', src: `${G}/img/rel-hospital-tomando-mano.jpg`, titulo: 'Spot El Relevo', nota: 'hospital tomando mano' },
+  { tipo: 'imagen', src: `${G}/img/rel-abrazo-madre-hija.jpg`, titulo: 'Spot El Relevo', nota: 'abrazo madre hija' },
+  // Generador de Creativos
+  { tipo: 'imagen', src: `${G}/img/gc-portada-carrusel-reloj.jpg`, titulo: 'Generador de Creativos', nota: 'portada carrusel reloj' },
+  { tipo: 'imagen', src: `${G}/img/gc-slide-dia-a-dia.jpg`, titulo: 'Generador de Creativos', nota: 'slide dia a dia' },
+  { tipo: 'imagen', src: `${G}/img/gc-slide-por-que-conmigo.jpg`, titulo: 'Generador de Creativos', nota: 'slide por que conmigo' },
+  // Ruta de Protección
+  { tipo: 'imagen', src: `${G}/img/rp-gameplay-modo-auto.jpg`, titulo: 'Ruta de Protección', nota: 'gameplay modo auto' },
+  { tipo: 'imagen', src: `${G}/img/rp-gameplay-modo-moto.jpg`, titulo: 'Ruta de Protección', nota: 'gameplay modo moto' },
+  { tipo: 'imagen', src: `${G}/img/rp-a-pie-con-gato.jpg`, titulo: 'Ruta de Protección', nota: 'a pie con gato' },
+  { tipo: 'imagen', src: `${G}/img/rp-hud-63-metros.jpg`, titulo: 'Ruta de Protección', nota: 'HUD 63 metros' },
+  { tipo: 'imagen', src: `${G}/img/rp-galeria-de-obstaculos.jpg`, titulo: 'Ruta de Protección', nota: 'galeria de obstaculos' },
+
 ];
 
 /** Item plano para el anillo/archivo y la cuadrícula. */

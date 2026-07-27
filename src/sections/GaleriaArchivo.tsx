@@ -6,13 +6,27 @@ import { useGaleriaAbierta, cerrarGaleria } from '../lib/galeria-route';
 import { pausarScroll } from '../lib/smooth';
 
 // Constantes fieles al STUDIO 3D archive (app de referencia).
-const N = 84;
 const TILT = 58;
 const PERSPECTIVE = 1600;
 const RING_SCALE = 0.88;
 const PARALLAX = 4;
-const INC = 360 / N;
 const DEG = Math.PI / 180;
+
+/** Tope de cards en el anillo (nunca mas, para que no se vea saturado). */
+const N_MAX = 56;
+/** Piso: por debajo de esto el anillo se ve roto/vacio. */
+const N_MIN = 22;
+/**
+ * Cuantas cards poner en el anillo para un pool de tamaño `n`.
+ * Antes era fijo en 84: con un proyecto de 2 fotos, el anillo repetia la MISMA
+ * imagen 42 veces y se veia pobre. Ahora se adapta: hasta ~3 vueltas del pool,
+ * acotado entre N_MIN y N_MAX.
+ */
+function cardsParaPool(n: number): number {
+  if (n <= 0) return N_MIN;
+  const objetivo = n <= 4 ? n * 5 : n <= 10 ? n * 3 : n * 2;
+  return Math.max(N_MIN, Math.min(N_MAX, objetivo));
+}
 
 const BG = '#f4f3f1';
 const INK = '#0d0d0d';
@@ -25,18 +39,26 @@ type Tipo = 'imagenes' | 'video';
 /** Card del anillo: `src` = lo que orbita (imagen o poster); `video` = clip para el centro. */
 type Card = { src: string; titulo: string; nota: string; video?: string };
 
-/** Arma N cards repitiendo + barajando el pool filtrado. */
+/**
+ * Arma las cards del anillo repitiendo + barajando el pool filtrado.
+ * La CANTIDAD depende del pool (ver cardsParaPool), y al repetir baraja cada
+ * vuelta por separado para que dos copias de la misma foto no queden vecinas.
+ */
 function construirAnillo(pool: Card[], filtro: string): Card[] {
   const base = filtro === 'todos' ? pool : pool.filter((p) => p.titulo === filtro);
   const src = base.length ? base : pool;
+  const n = cardsParaPool(src.length);
+  const revolver = (a: Card[]) => {
+    const c = [...a];
+    for (let i = c.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [c[i], c[j]] = [c[j], c[i]];
+    }
+    return c;
+  };
   const arr: Card[] = [];
-  while (arr.length < N) arr.push(...src);
-  const cards = arr.slice(0, N);
-  for (let i = cards.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [cards[i], cards[j]] = [cards[j], cards[i]];
-  }
-  return cards;
+  while (arr.length < n) arr.push(...revolver(src));
+  return arr.slice(0, n);
 }
 
 /**
@@ -286,13 +308,17 @@ export default function GaleriaArchivo() {
       return best;
     };
 
+    // El anillo ya no tiene un tamaño fijo: se reparte sobre las cards que haya.
+    const total = cards.length || 1;
+    const inc = 360 / total;
+
     const tick = () => {
       s.cur += (s.target - s.cur) * 0.06;
       let maxFrente = -Infinity;
-      for (let i = 0; i < N; i++) {
+      for (let i = 0; i < total; i++) {
         const el = itemRefs.current[i];
         if (!el) continue;
-        const a = (i * INC - 90 + s.cur) * DEG;
+        const a = (i * inc - 90 + s.cur) * DEG;
         const yr = radius * Math.sin(a);
         const x = radius * Math.cos(a);
         const y = yr * cosT;
