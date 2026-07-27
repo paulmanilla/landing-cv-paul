@@ -31,7 +31,7 @@ export const VIDEOS: ItemGaleria[] = [
   { tipo: 'video', src: `${M}/chuen/lipsync.mp4`, poster: `${M}/chuen/lipsync.jpg`, titulo: 'Generador Chuen', nota: 'Lipsync · voz IA' },
 
   // --- Lote 4 (2026-07-26): proyectos que faltaban en el portafolio ---
-  { tipo: 'video', src: `${G}/vid/vida-papa-fantasma.mp4`, poster: `${G}/vid/vida-papa-fantasma.jpg`, titulo: 'Spot de Vida', nota: 'Comercial · voz y lipsync IA' },
+  { tipo: 'video', src: `${G}/vid/vida-papa-fantasma.mp4`, poster: `${G}/vid/vida-papa-fantasma.jpg`, titulo: 'Spots de Vida', nota: 'Comercial · voz y lipsync IA' },
   { tipo: 'video', src: `${G}/vid/tl-tlaloc.mp4`, poster: `${G}/vid/tl-tlaloc.jpg`, titulo: 'Tlaltipac', nota: 'Tláloc' },
   { tipo: 'video', src: `${G}/vid/kur-rio-chocolate.mp4`, poster: `${G}/vid/kur-rio-chocolate.jpg`, titulo: 'Kuranderos', nota: 'Río de chocolate' },
   // Casa Bufo = dirección de arte. Piezas sin texto de retiro, fechas ni contacto.
@@ -132,7 +132,7 @@ export const IMAGENES: ItemGaleria[] = [
   { tipo: 'imagen', src: `${G}/img/cb-desierto.jpg`, titulo: 'Casa Bufo', nota: 'Desierto al amanecer' },
   // Verticales y proyectos nuevos
   { tipo: 'imagen', src: `${G}/img/moon-hero.jpg`, titulo: 'Moon Lashes', nota: 'Hero de marca' },
-  { tipo: 'imagen', src: `${G}/img/relevo-entrega.jpg`, titulo: 'Spot El Relevo', nota: 'La entrega' },
+  { tipo: 'imagen', src: `${G}/img/relevo-entrega.jpg`, titulo: 'Spots de Vida', nota: 'La entrega' },
   { tipo: 'imagen', src: `${G}/img/creativos-poster.jpg`, titulo: 'Generador de Creativos', nota: 'Póster editorial' },
   { tipo: 'imagen', src: `${G}/img/tlapp-carta.jpg`, titulo: 'Tlaltipac App', nota: 'Carta de deidad' },
   { tipo: 'imagen', src: `${G}/img/juego-menu.jpg`, titulo: 'Ruta de Protección', nota: 'Menú del juego' },
@@ -144,6 +144,56 @@ export const IMAGENES: ItemGaleria[] = [
   { tipo: 'imagen', src: `${G}/img/landucci-detalle.jpg`, titulo: 'Landucci Pizza', nota: 'Arma tu pizza' },
   { tipo: 'imagen', src: `${G}/img/landucci-hero.jpg`, titulo: 'Landucci Pizza', nota: 'Hero a la leña' },
   { tipo: 'imagen', src: `${G}/img/landucci-tablero.jpg`, titulo: 'Landucci Pizza', nota: 'Tablero del dueño' },
+
+  // --- Lote 6 (2026-07-27): cierra los proyectos que seguian flacos ---
+  // Moon Lashes
+  { tipo: 'imagen', src: `${G}/img/moon-ojo-macro-humo.jpg`, titulo: 'Moon Lashes', nota: 'Ojo macro humo' },
+  { tipo: 'imagen', src: `${G}/img/moon-ojo-vertical-iluminado.jpg`, titulo: 'Moon Lashes', nota: 'Ojo vertical iluminado' },
+  // Paul Manilla
+  { tipo: 'imagen', src: `${G}/img/paul-retrato-editorial-lino.jpg`, titulo: 'Paul Manilla', nota: 'Retrato editorial lino' },
+  { tipo: 'imagen', src: `${G}/img/paul-ilustracion-en-acuarela.jpg`, titulo: 'Paul Manilla', nota: 'Ilustración en acuarela' },
+  { tipo: 'imagen', src: `${G}/img/paul-one-pager-de-servicios.jpg`, titulo: 'Paul Manilla', nota: 'One-pager de servicios' },
+  { tipo: 'imagen', src: `${G}/img/paul-despacho-con-ventanal.jpg`, titulo: 'Paul Manilla', nota: 'Despacho con ventanal' },
+  // Spot de autos
+  { tipo: 'imagen', src: `${G}/img/auto-llegada-al-valet.jpg`, titulo: 'Spot de autos', nota: 'Llegada al valet' },
+  { tipo: 'imagen', src: `${G}/img/auto-mustang-mutando.jpg`, titulo: 'Spot de autos', nota: 'Mustang mutando' },
+  { tipo: 'imagen', src: `${G}/img/auto-rugido-con-helicopteros.jpg`, titulo: 'Spot de autos', nota: 'Rugido con helicópteros' },
+  { tipo: 'imagen', src: `${G}/img/auto-mustang-en-catedral.jpg`, titulo: 'Spot de autos', nota: 'Mustang en catedral' },
+  { tipo: 'imagen', src: `${G}/img/auto-glorieta-de-la-minerva.jpg`, titulo: 'Spot de autos', nota: 'Glorieta de la Minerva' },
+  { tipo: 'imagen', src: `${G}/img/auto-robot-en-agencia.jpg`, titulo: 'Spot de autos', nota: 'Robot en agencia' },
+  // Motor Agéntico
+  { tipo: 'imagen', src: `${M}/motor/resumen.jpg`, titulo: 'Motor Agéntico', nota: 'Resumen con ROI 36x' },
+  { tipo: 'imagen', src: `${M}/motor/costos.jpg`, titulo: 'Motor Agéntico', nota: 'Costos por modelo' },
+  { tipo: 'imagen', src: `${M}/motor/memoria.jpg`, titulo: 'Motor Agéntico', nota: 'Grafo de memoria' },
+  { tipo: 'imagen', src: `${M}/motor/sueno.jpg`, titulo: 'Motor Agéntico', nota: 'Mejoras nocturnas automáticas' },
+  // Kontly
+  { tipo: 'imagen', src: `${M}/kontly/01.jpg`, titulo: 'Kontly', nota: 'Hero de producto' },
+  { tipo: 'imagen', src: `${M}/kontly/06.jpg`, titulo: 'Kontly', nota: 'Rejilla de módulos' },
+  { tipo: 'imagen', src: `${M}/kontly/04.jpg`, titulo: 'Kontly', nota: 'CFDI a póliza' },
+  { tipo: 'imagen', src: `${M}/kontly/03.jpg`, titulo: 'Kontly', nota: 'Comparativa antes-después' },
+  { tipo: 'imagen', src: `${M}/kontly/07.jpg`, titulo: 'Kontly', nota: 'Arquitectura on-premise' },
+  // Tlaltipac App
+  { tipo: 'imagen', src: `${M}/tlaltipac/app-home.jpg`, titulo: 'Tlaltipac App', nota: 'Carta de deidad móvil' },
+  // Kuranderos
+  { tipo: 'imagen', src: `${G}/img/kur-mansion-de-chocolate.jpg`, titulo: 'Kuranderos', nota: 'Mansion de chocolate' },
+  { tipo: 'imagen', src: `${G}/img/kur-venado-de-chaquira.jpg`, titulo: 'Kuranderos', nota: 'Venado de chaquira' },
+  { tipo: 'imagen', src: `${G}/img/kur-macro-bombon-partido.jpg`, titulo: 'Kuranderos', nota: 'Macro bombon partido' },
+  { tipo: 'imagen', src: `${G}/img/kur-cupulas-suspendidas.jpg`, titulo: 'Kuranderos', nota: 'Cupulas suspendidas' },
+  { tipo: 'imagen', src: `${G}/img/kur-rio-de-cacao.jpg`, titulo: 'Kuranderos', nota: 'Rio de cacao' },
+  { tipo: 'imagen', src: `${G}/img/kur-tambor-con-colibri.jpg`, titulo: 'Kuranderos', nota: 'Tambor con colibri' },
+  { tipo: 'imagen', src: `${G}/img/kur-sello-grabado.jpg`, titulo: 'Kuranderos', nota: 'Sello grabado' },
+  // Web cinematográfica
+  { tipo: 'imagen', src: `${G}/img/webcine-escena-mansion-desktop.jpg`, titulo: 'Web cinematográfica', nota: 'Escena mansion desktop' },
+  { tipo: 'imagen', src: `${G}/img/webcine-hero-racimo-flotante.jpg`, titulo: 'Web cinematográfica', nota: 'Hero racimo flotante' },
+  { tipo: 'imagen', src: `${G}/img/webcine-pendulos-con-aurora.jpg`, titulo: 'Web cinematográfica', nota: 'Pendulos con aurora' },
+  { tipo: 'imagen', src: `${G}/img/webcine-capitulo-explosion.jpg`, titulo: 'Web cinematográfica', nota: 'Capitulo explosion' },
+  { tipo: 'imagen', src: `${G}/img/webcine-grid-de-artesanias.jpg`, titulo: 'Web cinematográfica', nota: 'Grid de artesanias' },
+  { tipo: 'imagen', src: `${G}/img/webcine-portafolio-en-ipad.jpg`, titulo: 'Web cinematográfica', nota: 'Portafolio en iPad' },
+  // Casa Bufo
+  { tipo: 'imagen', src: `${G}/img/cb-resina-humeante.jpg`, titulo: 'Casa Bufo', nota: 'Resina humeante' },
+  { tipo: 'imagen', src: `${G}/img/cb-alebrije-frontal.jpg`, titulo: 'Casa Bufo', nota: 'Alebrije frontal' },
+  { tipo: 'imagen', src: `${G}/img/cb-macro-de-flor.jpg`, titulo: 'Casa Bufo', nota: 'Macro de flor' },
+  { tipo: 'imagen', src: `${G}/img/cb-sistema-tipografico.jpg`, titulo: 'Casa Bufo', nota: 'Sistema tipografico' },
   // --- Lote 5 (2026-07-27): mas material para los proyectos flacos ---
   // Landucci Pizza
   { tipo: 'imagen', src: `${G}/img/landucci-margarita-clasica.jpg`, titulo: 'Landucci Pizza', nota: 'Margarita clasica' },
@@ -179,12 +229,12 @@ export const IMAGENES: ItemGaleria[] = [
   { tipo: 'imagen', src: `${G}/img/cr-fold-olivo-movil.jpg`, titulo: 'Calculadora de Retiro', nota: 'fold olivo movil' },
   { tipo: 'imagen', src: `${G}/img/cr-grafica-proyeccion-ahorro.jpg`, titulo: 'Calculadora de Retiro', nota: 'grafica proyeccion ahorro' },
   // Spot El Relevo
-  { tipo: 'imagen', src: `${G}/img/rel-umbral-con-sobre.jpg`, titulo: 'Spot El Relevo', nota: 'umbral con sobre' },
-  { tipo: 'imagen', src: `${G}/img/rel-escenario-de-ballet.jpg`, titulo: 'Spot El Relevo', nota: 'escenario de ballet' },
-  { tipo: 'imagen', src: `${G}/img/rel-birrete-al-aire.jpg`, titulo: 'Spot El Relevo', nota: 'birrete al aire' },
-  { tipo: 'imagen', src: `${G}/img/rel-sala-anuncio-embarazo.jpg`, titulo: 'Spot El Relevo', nota: 'sala anuncio embarazo' },
-  { tipo: 'imagen', src: `${G}/img/rel-hospital-tomando-mano.jpg`, titulo: 'Spot El Relevo', nota: 'hospital tomando mano' },
-  { tipo: 'imagen', src: `${G}/img/rel-abrazo-madre-hija.jpg`, titulo: 'Spot El Relevo', nota: 'abrazo madre hija' },
+  { tipo: 'imagen', src: `${G}/img/rel-umbral-con-sobre.jpg`, titulo: 'Spots de Vida', nota: 'umbral con sobre' },
+  { tipo: 'imagen', src: `${G}/img/rel-escenario-de-ballet.jpg`, titulo: 'Spots de Vida', nota: 'escenario de ballet' },
+  { tipo: 'imagen', src: `${G}/img/rel-birrete-al-aire.jpg`, titulo: 'Spots de Vida', nota: 'birrete al aire' },
+  { tipo: 'imagen', src: `${G}/img/rel-sala-anuncio-embarazo.jpg`, titulo: 'Spots de Vida', nota: 'sala anuncio embarazo' },
+  { tipo: 'imagen', src: `${G}/img/rel-hospital-tomando-mano.jpg`, titulo: 'Spots de Vida', nota: 'hospital tomando mano' },
+  { tipo: 'imagen', src: `${G}/img/rel-abrazo-madre-hija.jpg`, titulo: 'Spots de Vida', nota: 'abrazo madre hija' },
   // Generador de Creativos
   { tipo: 'imagen', src: `${G}/img/gc-portada-carrusel-reloj.jpg`, titulo: 'Generador de Creativos', nota: 'portada carrusel reloj' },
   { tipo: 'imagen', src: `${G}/img/gc-slide-dia-a-dia.jpg`, titulo: 'Generador de Creativos', nota: 'slide dia a dia' },
