@@ -1,8 +1,49 @@
 import { useEffect, useRef } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
 import { DESTACADOS } from '../data/proyectos';
-import type { ProyectoDestacado } from '../data/proyectos';
+import type { IconoCap, ProyectoDestacado } from '../data/proyectos';
 import { Chip, Etiqueta, PantallaInstagramFeed } from '../lib/ui';
+
+/** Trazos de cada ícono de capacidad (24×24, stroke 1.5 — mismo lenguaje que Servicios). */
+const TRAZOS_CAP: Record<IconoCap, JSX.Element> = {
+  voz: <path d="M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM6 11a6 6 0 0012 0M12 17v4" />,
+  telefono: (
+    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" />
+  ),
+  correo: <path d="M4 6h16v12H4zM4 7l8 6 8-6" />,
+  agenda: <path d="M5 5h14v15H5zM5 9h14M9 3v4M15 3v4M9 13h.01M12 13h.01M15 13h.01" />,
+  archivo: <path d="M13 3H7v18h10V7l-4-4zM13 3v4h4M9 12h6M9 16h6" />,
+  grafo: (
+    <path d="M6 7a2 2 0 100-4 2 2 0 000 4zM18 9a2 2 0 100-4 2 2 0 000 4zM12 21a2 2 0 100-4 2 2 0 000 4zM7.5 8.5l3.5 8M16.5 10.5l-3.5 6.5M7.9 6.4l8.2 1.2" />
+  ),
+  ia: <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z" />,
+  dinero: <path d="M12 21a9 9 0 100-18 9 9 0 000 18zM15 9.5A2.5 2.5 0 0012.5 7h-1a2.5 2.5 0 000 5h1a2.5 2.5 0 010 5h-1A2.5 2.5 0 019 14.5M12 5.5V7M12 17v1.5" />,
+  documento: <path d="M13 3H7v18h10V7l-4-4zM13 3v4h4M9.5 14.5l2 2 3.5-4" />,
+  escudo: <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3zM9.5 12l2 2 3.5-4" />,
+  chat: <path d="M4 5h16v11H9l-5 4V5zM8 9h8M8 12h5" />,
+  publicar: <path d="M21 3L10 14M21 3l-7 18-3-7-7-3 17-8z" />,
+  musica: <path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zM19 16a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />,
+  check: <path d="M12 21a9 9 0 100-18 9 9 0 000 18zM8.5 12.5l2.5 2.5 4.5-5.5" />,
+  local: <path d="M6 11h12v9H6zM8 11V8a4 4 0 018 0v3M12 15v2" />,
+  medidor: <path d="M4 19a8 8 0 1116 0M12 19l3.5-5.5M12 19h.01" />,
+};
+
+function IconoDeCap({ tipo }: { tipo: IconoCap }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="mt-0.5 h-[15px] w-[15px] shrink-0 text-azul"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      {TRAZOS_CAP[tipo]}
+    </svg>
+  );
+}
 
 /**
  * Trabajo seleccionado: tarjetas cinematográficas de los proyectos reales
@@ -40,7 +81,7 @@ function VideoEnVista({ src, poster, objPos }: { src: string; poster?: string; o
       playsInline
       preload="metadata"
       style={{ objectPosition: objPos ?? '50% 50%' }}
-      className="h-full w-full scale-[1.12] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.16]"
+      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
     />
   );
 }
@@ -86,7 +127,7 @@ function Tarjeta({ p, i }: { p: ProyectoDestacado; i: number }) {
                 alt={p.nombre}
                 loading="lazy"
                 style={{ objectPosition: p.media.objPos ?? '50% 50%' }}
-                className="h-full w-full scale-[1.12] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.16]"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
             )}
           </div>
@@ -121,6 +162,18 @@ function Tarjeta({ p, i }: { p: ProyectoDestacado; i: number }) {
         </h3>
         <p className="mt-3 font-display text-lg italic text-oro/90 md:text-xl">{p.tagline}</p>
         <p className="mt-4 max-w-md text-[15px] leading-relaxed text-humo">{p.descripcion}</p>
+
+        {p.capacidades && (
+          <ul className="mt-5 grid max-w-md grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+            {p.capacidades.map((c) => (
+              <li key={c.texto} className="flex items-start gap-2 text-[13.5px] leading-snug text-secundario">
+                <IconoDeCap tipo={c.icono} />
+                <span>{c.texto}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
         <div className="mt-5 flex flex-wrap gap-2">
           {p.stack.map((s) => (
             <Chip key={s}>{s}</Chip>

@@ -20,11 +20,38 @@ export interface Mockup {
   imagenes?: string[]; // instagram-feed: grid que se va llenando en automático
 }
 
+/** Claves de ícono para las capacidades (ver IconoCap en Proyectos.tsx). */
+export type IconoCap =
+  | 'voz'
+  | 'telefono'
+  | 'correo'
+  | 'agenda'
+  | 'archivo'
+  | 'grafo'
+  | 'ia'
+  | 'dinero'
+  | 'documento'
+  | 'escudo'
+  | 'chat'
+  | 'publicar'
+  | 'musica'
+  | 'check'
+  | 'local'
+  | 'medidor';
+
+/** Una capacidad puntual del proyecto: pocas palabras, verificable. */
+export interface Capacidad {
+  icono: IconoCap;
+  texto: string;
+}
+
 export interface ProyectoDestacado {
   id: string;
   nombre: string;
   tagline: string;
   descripcion: string;
+  /** Qué hace, en puntos cortos con ícono. Regla: solo capacidades que existen HOY. */
+  capacidades?: Capacidad[];
   stack: string[];
   media: Media;
   mockup?: Mockup;
@@ -47,11 +74,54 @@ const M = 'media';
 
 export const DESTACADOS: ProyectoDestacado[] = [
   {
+    id: 'jarvis',
+    nombre: 'JARVIS',
+    tagline: 'Responde sobre 50,000 nodos y sabe cuándo callarse',
+    descripcion:
+      'Asistente de voz sobre 4 grafos de conocimiento: recuperación híbrida que cita el archivo fuente, y un enrutador que decide ANTES de buscar. 97 pruebas.',
+    stack: ['RAG', 'Embeddings', 'Node.js'],
+    capacidades: [
+      { icono: 'voz', texto: 'Conversa por voz, en español' },
+      { icono: 'grafo', texto: 'Busca en 50k nodos y cita la fuente' },
+      { icono: 'correo', texto: 'Lee tu correo, agenda y Drive' },
+      { icono: 'telefono', texto: 'Llama para agendar citas' },
+      { icono: 'local', texto: 'Corre 100% en tu máquina' },
+    ],
+    // Video generado con Seedance 2.0 (2026-08-03) a partir de un keyframe fiel a la
+    // identidad REAL del orbe (web/orbe.js): anillos cian, marcas de radar y el arco ámbar.
+    // Sustituye a `galeria/img/ai-jarvis.jpg`, que era una mascota 3D genérica y contradecía
+    // la estética sobria del asistente.
+    media: { tipo: 'video', src: `${M}/jarvis/despertar.mp4`, poster: `${M}/jarvis/despertar.jpg` },
+    etiqueta: 'Propio · corriendo a diario',
+  },
+  {
+    id: 'landucci',
+    nombre: 'Landucci Pizza',
+    tagline: 'E-commerce que cobra de verdad',
+    descripcion:
+      'Webhook de Stripe idempotente contra una restricción única de Postgres: un reintento no vuelve a cobrar. Dinero en centavos, 159 pruebas.',
+    stack: ['Next.js 15', 'Stripe', 'Supabase'],
+    capacidades: [
+      { icono: 'dinero', texto: 'Cobra con tarjeta (Stripe)' },
+      { icono: 'escudo', texto: 'Un reintento nunca recobra' },
+      { icono: 'check', texto: '159 pruebas en 6 suites' },
+      { icono: 'archivo', texto: 'Demo sin conexión' },
+    ],
+    media: { tipo: 'imagen', src: `${M}/galeria/img/landucci-hero.jpg` },
+    etiqueta: 'Cliente',
+  },
+  {
     id: 'motor',
     nombre: 'Motor Agéntico',
     tagline: 'Mide y opera todo mi ecosistema de IA',
     descripcion: 'Gasto por modelo, ROI real y mejoras cada mañana. 100% local.',
     stack: ['React', 'Claude API', 'graphify'],
+    capacidades: [
+      { icono: 'medidor', texto: 'Gasto por modelo, cada mañana' },
+      { icono: 'dinero', texto: 'ROI real por proyecto' },
+      { icono: 'ia', texto: 'Recomendaciones del director IA' },
+      { icono: 'local', texto: '100% local, nada sale' },
+    ],
     media: { tipo: 'video', src: `${M}/motor/showcase.mp4`, poster: `${M}/motor/resumen.jpg` },
     etiqueta: 'Propio · nuevo',
   },
@@ -61,6 +131,13 @@ export const DESTACADOS: ProyectoDestacado[] = [
     tagline: 'Cierre contable de 16 h a 2 h',
     descripcion: 'Descarga del SAT, clasifica con IA y arma pólizas cuadradas.',
     stack: ['Python', 'FastAPI', 'Claude'],
+    capacidades: [
+      { icono: 'documento', texto: 'Descarga CFDIs del SAT con e.firma' },
+      { icono: 'ia', texto: 'Clasifica con IA, sin inventar cuentas' },
+      { icono: 'check', texto: 'Pólizas cuadradas al centavo' },
+      { icono: 'chat', texto: 'CFO virtual: pregúntale a tus números' },
+      { icono: 'escudo', texto: 'Alertas: 32-D, Buzón, EFOS' },
+    ],
     media: { tipo: 'video', src: `${M}/kontly/showcase.mp4`, poster: `${M}/kontly/showcase.jpg` },
     etiqueta: 'Cliente · demo vivo',
   },
@@ -70,6 +147,11 @@ export const DESTACADOS: ProyectoDestacado[] = [
     tagline: 'App de música con IA · deidades mexicas',
     descripcion: 'Eliges una deidad y la IA compone tu canto.',
     stack: ['Next.js', 'Stripe', 'Suno'],
+    capacidades: [
+      { icono: 'musica', texto: 'Compone tu canto con IA' },
+      { icono: 'dinero', texto: 'Tarjeta, OXXO y SPEI' },
+      { icono: 'ia', texto: '13 deidades con voz propia' },
+    ],
     media: {
       tipo: 'video',
       src: `${M}/tlaltipac/loop-mictlantecuhtli.mp4`,
@@ -81,21 +163,20 @@ export const DESTACADOS: ProyectoDestacado[] = [
     etiqueta: 'Propio · en producción',
     enlace: 'https://tlaltipac.vercel.app',
   },
-  {
-    id: 'chuen',
-    nombre: 'Generador Chuen',
-    tagline: 'Reels narrados por un avatar IA',
-    descripcion: 'Voz y lip-sync de IA, de guion a video.',
-    stack: ['Higgsfield', 'ElevenLabs', 'Kling'],
-    media: { tipo: 'video', src: `${M}/chuen/hero.mp4`, poster: `${M}/chuen/hero.jpg`, objPos: '50% 20%' },
-    etiqueta: 'Pipeline IA end-to-end',
-  },
+  // v3.1: fuera "Generador Chuen" (proyecto en pausa — un portafolio se juzga por su
+  // promedio, no por su suma) y fuera "Diseño web cinematográfico" (tagline vaga que
+  // repetía a Wirikuta; se queda Wirikuta, que es la pieza concreta).
   {
     id: 'ombu',
     nombre: 'Ombu School',
     tagline: 'Marca + web con venta de fiestas',
     descripcion: 'Personajes IA, sitio, reserva de fiestas con Stripe y agenda.',
     stack: ['Astro', 'Stripe', 'Higgsfield'],
+    capacidades: [
+      { icono: 'ia', texto: 'Personajes de marca hechos con IA' },
+      { icono: 'agenda', texto: 'Reserva fiestas con pago en línea' },
+      { icono: 'publicar', texto: 'Sitio bilingüe ES/EN' },
+    ],
     media: { tipo: 'video', src: `${M}/ombu/personaje-aru.mp4`, poster: `${M}/ombu/personaje-aru.jpg` },
     etiqueta: 'Cliente',
     enlace: 'https://ombu-primary.vercel.app',
@@ -106,6 +187,11 @@ export const DESTACADOS: ProyectoDestacado[] = [
     tagline: 'Publica mi Instagram solo, a diario',
     descripcion: 'Diseña, renderiza y publica el feed en automático.',
     stack: ['n8n', 'Meta Graph API', 'ffmpeg'],
+    capacidades: [
+      { icono: 'publicar', texto: 'Publica solo, todos los días' },
+      { icono: 'ia', texto: 'Diseña y renderiza 70+ piezas' },
+      { icono: 'agenda', texto: 'Calendario de 30 días' },
+    ],
     media: { tipo: 'imagen', src: `${M}/paul/ventanal.jpg`, objPos: '32% 42%' },
     mockup: {
       tipo: 'instagram-feed',
@@ -123,21 +209,15 @@ export const DESTACADOS: ProyectoDestacado[] = [
     etiqueta: 'Propio · en producción',
   },
   {
-    id: 'kuranderos',
-    nombre: 'Diseño web cinematográfico',
-    tagline: 'Sitios de alta gama que no parecen IA',
-    descripcion: 'Dirección de arte y motion, calmado y caro.',
-    stack: ['Next.js', 'Framer Motion', 'GSAP'],
-    // Sitio scroll-cinemático del chocolate de hongos (kuranderos-scroll), el más reciente
-    media: { tipo: 'video', src: `${M}/kuranderos/hongos-scroll.mp4`, poster: `${M}/kuranderos/hongos-scroll.jpg` },
-    etiqueta: 'Propio',
-  },
-  {
     id: 'wirikuta',
     nombre: 'Wirikuta',
     tagline: 'Retiro ancestral al desierto sagrado',
     descripcion: 'Landing inmersiva para un retiro ceremonial (Casa Bufo): dirección de arte, motion y sonido.',
     stack: ['Next.js', 'Framer Motion', 'GSAP'],
+    capacidades: [
+      { icono: 'musica', texto: 'Dirección de arte, motion y sonido' },
+      { icono: 'publicar', texto: 'Scroll cinemático inmersivo' },
+    ],
     // Hero real del sitio (grabado del proyecto Casa Bufo), no un asset suelto
     media: { tipo: 'video', src: `${M}/kuranderos/wirikuta-hero.mp4`, poster: `${M}/kuranderos/wirikuta-hero.jpg` },
     etiqueta: 'Propio',

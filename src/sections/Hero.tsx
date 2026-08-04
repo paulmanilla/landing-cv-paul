@@ -1,156 +1,88 @@
 import { useRef } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
+import { abrirGaleria } from '../lib/galeria-route';
+import { linkWhatsApp } from '../lib/motion';
+import HeroArco from './HeroArco';
 
 /**
- * HERO cinematográfico. Paul es el protagonista: su video (all-intra) está
- * PAUSADO y el scroll controla video.currentTime con un lerp en gsap.ticker
- * (mantequilla, sin parpadeo). La sección se PINEA con ScrollTrigger mientras
- * el nombre gigante (Anton) se revela letra por letra y deriva cinéticamente.
- * Respeta prefers-reduced-motion vía gsap.matchMedia().
+ * Portada v3 (2026-08-03): fondo blanco, sin video, sin pin y sin scrub.
+ *
+ * El hero anterior pineaba +=260% y cargaba un mp4 de 5.65 MB con preload="auto"
+ * antes de la primera palabra — eso era buena parte de la sensación de "saturado".
+ * Ahora el peso visual lo llevan la tipografía y el arco de la galería.
+ *
+ * Alto 92svh a propósito, no 100: que se asome el borde de lo siguiente es lo que
+ * produce la sensación de flujo vertical.
  */
-
-function Palabra({ texto, clase }: { texto: string; clase: string }) {
-  return (
-    <span aria-hidden className={`inline-flex overflow-hidden pb-[0.06em] ${clase}`}>
-      {texto.split('').map((letra, i) => (
-        <span key={i} className="hero-letra inline-block will-change-transform">
-          {letra}
-        </span>
-      ))}
-    </span>
-  );
-}
-
 export default function Hero() {
-  const seccionRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const raiz = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
-      const video = videoRef.current;
-      if (!video) return;
-
-      const mm = gsap.matchMedia();
-
-      mm.add(
-        {
-          ok: '(prefers-reduced-motion: no-preference)',
-          reduce: '(prefers-reduced-motion: reduce)',
-        },
-        (ctx) => {
-          const { ok } = ctx.conditions as { ok: boolean };
-
-          if (!ok) {
-            // Sin movimiento: todo visible y estático, sin pin ni scrub.
-            gsap.set('.hero-letra, .hero-sub, .hero-hint, .hero-nombre', {
-              clearProps: 'all',
-              opacity: 1,
-              yPercent: 0,
-            });
-            return;
-          }
-
-          // ——— Entrada (una vez, al cargar) ———
-          gsap
-            .timeline({ defaults: { ease: 'power4.out' } })
-            .fromTo(
-              '.hero-letra',
-              { yPercent: 118 },
-              { yPercent: 0, duration: 1.25, stagger: 0.05, delay: 0.3 }
-            )
-            .fromTo('.hero-sub', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9 }, '-=0.65')
-            .fromTo('.hero-hint', { opacity: 0 }, { opacity: 1, duration: 0.7 }, '-=0.4');
-
-          // ——— Scrub del video: el scroll manda, un lerp lo suaviza ———
-          video.pause();
-          video.play().then(() => video.pause()).catch(() => {});
-          const duracion = () =>
-            Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 8;
-
-          let objetivo = 0;
-          const tick = () => {
-            const delta = objetivo - video.currentTime;
-            if (Math.abs(delta) > 0.002) video.currentTime = video.currentTime + delta * 0.16;
-          };
-          gsap.ticker.add(tick);
-
-          // ——— Pin + timeline cinética atada al scroll ———
-          gsap
-            .timeline({
-              defaults: { ease: 'none' },
-              scrollTrigger: {
-                trigger: seccionRef.current,
-                start: 'top top',
-                end: '+=260%',
-                pin: true,
-                scrub: true,
-                onUpdate: (self) => {
-                  objetivo = self.progress * duracion();
-                },
-              },
-            })
-            .fromTo('.hero-video', { scale: 1.05 }, { scale: 1.14 }, 0)
-            .to('.hero-palabra-a', { xPercent: -7 }, 0)
-            .to('.hero-palabra-b', { xPercent: 7 }, 0)
-            .to('.hero-sub, .hero-hint', { opacity: 0, y: -16, duration: 0.16 }, 0.02)
-            .to('.hero-nombre', { opacity: 0, duration: 0.12 }, 0.86);
-
-          return () => {
-            gsap.ticker.remove(tick);
-          };
-        }
-      );
+      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.hero-anim', {
+          y: 22,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.08,
+          ease: 'power3.out',
+          delay: 0.15,
+        });
+      });
     },
-    { scope: seccionRef }
+    { scope: raiz }
   );
 
   return (
+    /* Altura FIJA, no min-h: con min-h el contenido estiraba la sección a ~1050px en una
+       pantalla de 888, y como el arco va anclado a `bottom-0` terminaba debajo del pliegue.
+       Aquí el hero es exactamente una pantalla y el arco siempre entra. */
     <section
-      ref={seccionRef}
+      ref={raiz}
       id="top"
-      aria-label="Portada"
-      className="relative h-[100svh] overflow-hidden bg-tinta"
+      className="relative flex h-[94svh] min-h-[560px] flex-col justify-center overflow-hidden bg-white pt-16"
     >
-      {/* Video de Paul — pausado, el scroll lo reproduce (scrub) */}
-      <video
-        ref={videoRef}
-        src="media/web/paul-scrub.mp4"
-        poster="media/web/paul-scrub.jpg"
-        muted
-        playsInline
-        preload="auto"
-        className="hero-video absolute inset-0 h-full w-full object-cover will-change-transform"
-        style={{ objectPosition: '50% 28%' }}
-      />
-
-      {/* Legibilidad: viñeta baja, sin ensuciar el rostro */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-tinta/90 via-tinta/10 to-tinta/40" />
-
-      {/* NOMBRE gigante — protagonista junto a Paul */}
-      <div className="hero-nombre absolute inset-x-0 bottom-[9vh] z-10 select-none px-3 text-center">
-        <h1 className="font-kinetic uppercase leading-[0.84] text-marfil">
-          <span className="sr-only">Paul Manilla</span>
-          <span aria-hidden className="block text-[19vw] sm:text-[16vw]">
-            <Palabra texto="PAUL" clase="hero-palabra-a" />
-          </span>
-          <span aria-hidden className="texto-contorno block text-[19vw] sm:text-[16vw]">
-            <Palabra texto="MANILLA" clase="hero-palabra-b" />
-            <span className="hero-palabra-b inline-flex overflow-hidden pb-[0.06em]">
-              <span className="hero-letra inline-block text-oro [-webkit-text-stroke:0]">.</span>
-            </span>
-          </span>
-        </h1>
-        <p className="hero-sub mx-auto mt-5 max-w-2xl text-[11px] font-medium uppercase tracking-widest2 text-marfil/55 sm:text-xs">
-          IA &amp; Automatización · Consultor de Soluciones Digitales
+      <div className="contenedor relative z-10 pb-[30vh]">
+        <p className="hero-anim mb-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-azul600">
+          AI &amp; Automation Engineer · Zapopan, MX
         </p>
-      </div>
 
-      {/* Indicador de scroll */}
-      <div className="hero-hint absolute bottom-5 left-1/2 z-10 -translate-x-1/2">
-        <div className="h-9 w-5 rounded-full border border-white/40 p-1">
-          <div className="mx-auto h-2 w-0.5 animate-bounce rounded-full bg-white/70" />
+        <h1 className="hero-anim max-w-[17ch] font-display text-[clamp(2.4rem,5.4vw,4.9rem)] font-normal leading-[1.02] tracking-[-0.02em] text-marfil">
+          Construyo sistemas de IA que <span className="text-azul">operan negocios reales</span>.
+        </h1>
+
+        <p className="hero-anim mt-5 max-w-[56ch] text-[16px] leading-relaxed text-secundario">
+          Agentes con LLM, automatización de procesos y producto full-stack — de la idea al
+          despliegue. Doce productos en vivo, con clientes reales, pagos y datos regulados de por
+          medio.
+        </p>
+
+        <div className="hero-anim mt-7 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => abrirGaleria()}
+            className="rounded-full bg-azul px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-azul600 hover:shadow-[0_8px_24px_-8px_rgba(0,87,255,.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-azul/40 focus-visible:ring-offset-2"
+          >
+            Ver la galería
+          </button>
+          <a
+            href="/Paul_Manilla_CV.pdf"
+            className="rounded-full border border-borde px-7 py-3.5 text-sm font-semibold text-marfil transition-colors duration-300 hover:border-marfil focus:outline-none focus-visible:ring-2 focus-visible:ring-azul/40 focus-visible:ring-offset-2"
+          >
+            Descargar CV
+          </a>
+          <a
+            href={linkWhatsApp()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full px-5 py-3.5 text-sm font-semibold text-secundario transition-colors duration-300 hover:text-azul focus:outline-none focus-visible:ring-2 focus-visible:ring-azul/40"
+          >
+            Hablemos
+          </a>
         </div>
       </div>
+
+      <HeroArco />
     </section>
   );
 }

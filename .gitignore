@@ -3,3 +3,9 @@ dist
 *.log
 
 .vercel
+_retirados-pii/
+_jarvis-video/
+
+# Respaldos de media antes de reemplazar (regla: nunca sobrescribir un video aprobado)
+*.bak.mp4
+*.bak.jpg

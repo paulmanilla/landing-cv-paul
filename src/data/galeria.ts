@@ -50,7 +50,8 @@ export const IMAGENES: ItemGaleria[] = [
   { tipo: 'imagen', src: `${G}/img/ombu-invierno.jpg`, titulo: 'Ombu School', nota: 'Personaje · Invierno' },
   { tipo: 'imagen', src: `${G}/img/tlaltipac-tonatiuh.jpg`, titulo: 'Tlaltipac', nota: 'Tonatiuh' },
   { tipo: 'imagen', src: `${G}/img/auto-trex.jpg`, titulo: 'Spot de autos', nota: 'T-Rex en la ciudad' },
-  { tipo: 'imagen', src: `${M}/motor/proyectos.jpg`, titulo: 'Motor Agéntico', nota: 'Panel de proyectos' },
+  // motor/proyectos.jpg RETIRADO (2026-08-03): el panel mostraba nombres de leads reales del CRM,
+  // notas de rotación de credenciales y datos comerciales de clientes — no es publicable.
   { tipo: 'imagen', src: `${G}/img/ombu-patio.jpg`, titulo: 'Ombu School', nota: 'Patio' },
   { tipo: 'imagen', src: `${M}/redes/campana-universidad.jpg`, titulo: 'Agente de Redes', nota: 'Campaña' },
   { tipo: 'imagen', src: `${G}/img/tlaltipac-xochipilli.jpg`, titulo: 'Tlaltipac', nota: 'Xochipilli' },

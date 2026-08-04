@@ -1,14 +1,9 @@
 import { useEffect, useRef } from 'react';
-import Preloader from './sections/Preloader';
 import Nav from './sections/Nav';
 import Hero from './sections/Hero';
 import Stats from './sections/Stats';
-import QueHago from './sections/QueHago';
 import Proyectos from './sections/Proyectos';
-import Servicios from './sections/Servicios';
-import Metodo from './sections/Metodo';
 import Finale from './sections/Finale';
-import AsistenteRobot from './sections/AsistenteRobot';
 import GaleriaArchivo from './sections/GaleriaArchivo';
 import { gsap, useGSAP } from './lib/gsap';
 import { initSmoothScroll } from './lib/smooth';
@@ -49,19 +44,22 @@ export default function App() {
   );
 
   return (
+    /* v3 (2026-08-03): fuera el Preloader (existía solo para tapar la carga del video
+       del hero, que ya no está: sin él eran 3.7 s de pantalla negra), fuera QueHago
+       (decía lo mismo que Servicios, gastando 2 pantallas de scroll congelado) y fuera
+       el AsistenteRobot (decía "en línea" pero eran respuestas enlatadas — en el sitio
+       de alguien que vende sistemas de IA, un asistente falso resta credibilidad). */
     <div ref={raiz} className="relative">
-      <Preloader />
       <Nav />
+      {/* v3.1: solo lo necesario — hero, cifras, proyectos, cierre. Servicios (6 tarjetas
+          de venta que repetían el pitch) y Método (pin de 3 pantallas) fuera: este sitio
+          es un portafolio para reclutadores, la venta de servicios vive en el cierre. */}
       <main>
         <Hero />
         <Stats />
-        <QueHago />
         <Proyectos />
-        <Servicios />
-        <Metodo />
         <Finale />
       </main>
-      <AsistenteRobot />
       <GaleriaArchivo />
     </div>
   );

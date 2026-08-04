@@ -178,3 +178,74 @@ export function Etiqueta({ children }: { children: ReactNode }) {
   );
 }
 
+
+/**
+ * Botón de ÍCONO con anillo de energía — el patrón que Paul pidió: "iconos bien
+ * identificables pero sin el botón alrededor, mejor el círculo de energía".
+ *
+ * Sin caja ni píldora: solo el ícono, un anillo cónico que gira despacio y se
+ * intensifica al pasar el cursor, y la etiqueta debajo (un ícono sin palabra no
+ * se entiende en un CTA). Todo CSS — nada de canvas ni partículas.
+ */
+export function BotonIconoEnergia({
+  href,
+  onClick,
+  etiqueta,
+  titulo,
+  children,
+  externo,
+  descarga,
+}: {
+  href?: string;
+  onClick?: () => void;
+  etiqueta: string;
+  titulo?: string;
+  children: ReactNode;
+  externo?: boolean;
+  descarga?: boolean;
+}) {
+  const contenido = (
+    <>
+      <span className="relative grid h-14 w-14 place-items-center">
+        {/* Anillo de energía: gradiente cónico girando, enmascarado a un aro fino. */}
+        <span
+          aria-hidden
+          className="aura-anillo absolute inset-0 rounded-full opacity-70 transition-opacity duration-300 group-hover/ico:opacity-100"
+        />
+        {/* Resplandor que respira detrás del ícono */}
+        <span
+          aria-hidden
+          className="absolute inset-1.5 rounded-full bg-azul/5 blur-[6px] transition-colors duration-300 group-hover/ico:bg-azul/15"
+        />
+        <span className="relative text-marfil transition-colors duration-300 group-hover/ico:text-azul">
+          {children}
+        </span>
+      </span>
+      <span className="text-[12.5px] font-medium text-secundario transition-colors duration-300 group-hover/ico:text-marfil">
+        {etiqueta}
+      </span>
+    </>
+  );
+
+  const clases =
+    'group/ico flex flex-col items-center gap-2 rounded-2xl px-2 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-azul/40 focus-visible:ring-offset-2';
+
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} className={clases} title={titulo ?? etiqueta}>
+        {contenido}
+      </button>
+    );
+  }
+  return (
+    <a
+      href={href}
+      className={clases}
+      title={titulo ?? etiqueta}
+      {...(descarga ? { download: '' } : {})}
+      {...(externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    >
+      {contenido}
+    </a>
+  );
+}
