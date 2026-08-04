@@ -9,3 +9,6 @@ _jarvis-video/
 # Respaldos de media antes de reemplazar (regla: nunca sobrescribir un video aprobado)
 *.bak.mp4
 *.bak.jpg
+
+# Assets que ya no referencia el código (se guardan por si acaso, no se publican)
+_huerfanos/

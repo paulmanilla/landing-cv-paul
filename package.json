@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4400"
+    "preview": "vite preview --host 127.0.0.1 --port 4400",
+    "verificar:media": "node scripts/verificar-media.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
