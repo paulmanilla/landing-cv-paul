@@ -29,12 +29,24 @@ const VEL = 0.055; // grados por frame ≈ una vuelta cada ~110 s
 /** Ángulo actual del arco, para que la galería arranque donde el arco iba. */
 export const anguloArco = { valor: 0 };
 
+/**
+ * Ruta de la miniatura de 220px (`scripts/generar-miniaturas.mjs`).
+ *
+ * Cada card del arco se pinta a 66×112 px, pero antes se descargaba el JPG
+ * ORIGINAL de la galería (~203 KB): 6.8 MB antes de ver nada. Con las miniaturas
+ * son ~270 KB. La galería sigue usando los originales — ahí la calidad importa
+ * y la descarga ocurre al abrirla, no al entrar al sitio.
+ */
+function mini(src: string): string {
+  return 'media/mini/' + src.replace(/^media\//, '').split('/').join('-');
+}
+
 /** Toma una muestra repartida del pool, para que el arco no sea todo del mismo proyecto. */
 function muestra(): { src: string; titulo: string }[] {
   const paso = Math.max(1, Math.floor(POOL_GALERIA.length / CARDS));
   const out: { src: string; titulo: string }[] = [];
   for (let i = 0; i < POOL_GALERIA.length && out.length < CARDS; i += paso) {
-    out.push({ src: POOL_GALERIA[i].src, titulo: POOL_GALERIA[i].titulo });
+    out.push({ src: mini(POOL_GALERIA[i].src), titulo: POOL_GALERIA[i].titulo });
   }
   return out;
 }
