@@ -91,8 +91,19 @@ function Tarjeta({ p, i }: { p: ProyectoDestacado; i: number }) {
 
   return (
     <article className="proy-card group grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
-      {/* Media (+ mockup del producto si el proyecto tiene) */}
+      {/* Media (+ mockup del producto si el proyecto tiene).
+          Si el proyecto está publicado, TODA la media es un enlace: la gente hace clic
+          en la imagen antes que en un link de texto debajo. */}
       <div className={`relative lg:col-span-7 ${invertida ? 'lg:order-2' : ''}`}>
+        {p.enlace && (
+          <a
+            href={p.enlace}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Abrir ${p.nombre} en una pestaña nueva`}
+            className="absolute inset-0 z-20 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-azul/50 focus-visible:ring-offset-2"
+          />
+        )}
         <div className="proy-marco relative overflow-hidden rounded-2xl border border-borde bg-carbon">
           <div className="proy-media aspect-video will-change-transform">
             {p.mockup?.tipo === 'instagram-feed' ? (

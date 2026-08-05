@@ -107,8 +107,9 @@ export const DESTACADOS: ProyectoDestacado[] = [
       { icono: 'check', texto: '159 pruebas en 6 suites' },
       { icono: 'archivo', texto: 'Demo sin conexión' },
     ],
-    media: { tipo: 'imagen', src: `${M}/galeria/img/landucci-hero.jpg` },
+    media: { tipo: 'video', src: `${M}/landucci/sitio-scroll.mp4`, poster: `${M}/landucci/sitio-scroll.jpg` },
     etiqueta: 'Cliente',
+    enlace: 'https://landucci-pizza.vercel.app',
   },
   {
     id: 'motor',
@@ -262,8 +263,11 @@ export const DESTACADOS: ProyectoDestacado[] = [
       { icono: 'dinero', texto: 'Pago dividido: SPEI y tarjeta' },
     ],
     stack: ['Next.js 15', 'React 19', 'GSAP'],
-    media: { tipo: 'video', src: `${M}/kuranderos/hongos-scroll.mp4`, poster: `${M}/kuranderos/hongos-scroll.jpg` },
+    // El sitio REAL scrolleándose (grabado con Playwright, sin créditos de IA):
+    // muestra el producto funcionando, no un render bonito de un chocolate.
+    media: { tipo: 'video', src: `${M}/kuranderos/sitio-scroll.mp4`, poster: `${M}/kuranderos/sitio-scroll.jpg` },
     etiqueta: 'Propio',
+    enlace: 'https://kuranderos.vercel.app',
   },
 ];
 

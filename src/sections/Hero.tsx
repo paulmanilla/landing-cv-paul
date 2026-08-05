@@ -2,7 +2,9 @@ import { useRef } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
 import { abrirGaleria } from '../lib/galeria-route';
 import { linkWhatsApp } from '../lib/motion';
+import { BotonIconoEnergia, IconoWA } from '../lib/ui';
 import HeroArco from './HeroArco';
+import PalabraMercurio from './PalabraMercurio';
 
 /**
  * Portada v3 (2026-08-03): fondo blanco, sin video, sin pin y sin scrub.
@@ -51,34 +53,32 @@ export default function Hero() {
           Construyo sistemas de IA que <span className="text-azul">operan negocios reales</span>.
         </h1>
 
-        <p className="hero-anim mt-5 max-w-[56ch] text-[16px] leading-relaxed text-secundario">
-          Agentes con LLM, automatización de procesos y producto full-stack — de la idea al
-          despliegue. Doce productos en vivo, con clientes reales, pagos y datos regulados de por
-          medio.
+        <p className="hero-anim mt-5 flex max-w-[56ch] flex-wrap items-baseline gap-x-2 text-[16px] leading-relaxed text-secundario">
+          <span>Podemos construir</span>
+          <PalabraMercurio />
         </p>
+      </div>
 
-        <div className="hero-anim mt-7 flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() => abrirGaleria()}
-            className="rounded-full bg-azul px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-azul600 hover:shadow-[0_8px_24px_-8px_rgba(0,87,255,.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-azul/40 focus-visible:ring-offset-2"
-          >
-            Ver la galería
-          </button>
-          <a
-            href="/Paul_Manilla_CV.pdf"
-            className="rounded-full border border-borde px-7 py-3.5 text-sm font-semibold text-marfil transition-colors duration-300 hover:border-marfil focus:outline-none focus-visible:ring-2 focus-visible:ring-azul/40 focus-visible:ring-offset-2"
-          >
-            Descargar CV
-          </a>
-          <a
-            href={linkWhatsApp()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full px-5 py-3.5 text-sm font-semibold text-secundario transition-colors duration-300 hover:text-azul focus:outline-none focus-visible:ring-2 focus-visible:ring-azul/40"
-          >
-            Hablemos
-          </a>
+      {/* Los botones van en el CENTRO del arco, no encima: el carrusel gira a su
+          alrededor. Mismo lenguaje que el cierre — ícono con anillo de energía,
+          sin caja. */}
+      <div className="hero-anim pointer-events-none absolute inset-x-0 bottom-[22vh] z-20 flex justify-center md:bottom-[24vh]">
+        <div className="pointer-events-auto flex items-start gap-7 rounded-full bg-white/70 px-7 py-3 backdrop-blur-md">
+          <BotonIconoEnergia onClick={() => abrirGaleria()} etiqueta="Galería" titulo="Ver la galería de trabajo">
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 5h16v14H4zM4 15l4.5-4.5 4 4L16 11l4 4M9 9h.01" />
+            </svg>
+          </BotonIconoEnergia>
+
+          <BotonIconoEnergia href="/Paul_Manilla_CV.pdf" etiqueta="CV" titulo="Descargar mi CV" descarga>
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" />
+            </svg>
+          </BotonIconoEnergia>
+
+          <BotonIconoEnergia href={linkWhatsApp()} etiqueta="Hablemos" titulo="Escríbeme por WhatsApp" externo>
+            <IconoWA clase="h-6 w-6" />
+          </BotonIconoEnergia>
         </div>
       </div>
 
