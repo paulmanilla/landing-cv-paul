@@ -76,7 +76,7 @@ export const DESTACADOS: ProyectoDestacado[] = [
   {
     id: 'jarvis',
     nombre: 'JARVIS',
-    tagline: 'Responde sobre 50,000 nodos y sabe cuándo callarse',
+    tagline: 'Tu conocimiento entero, respondiendo por voz',
     descripcion:
       'Asistente de voz sobre 4 grafos de conocimiento: recuperación híbrida que cita el archivo fuente, y un enrutador que decide ANTES de buscar. 97 pruebas.',
     stack: ['RAG', 'Embeddings', 'Node.js'],

@@ -45,17 +45,23 @@ export default function Hero() {
       className="relative flex h-[94svh] min-h-[560px] flex-col justify-center overflow-hidden bg-white pt-16"
     >
       <div className="contenedor relative z-10 pb-[30vh]">
-        <p className="hero-anim mb-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-azul600">
+        <p className="hero-anim mb-5 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-azul600">
           AI &amp; Automation Engineer · Zapopan, MX
         </p>
 
-        <h1 className="hero-anim max-w-[17ch] font-display text-[clamp(2.4rem,5.4vw,4.9rem)] font-normal leading-[1.02] tracking-[-0.02em] text-marfil">
-          Construyo sistemas de IA que <span className="text-azul">operan negocios reales</span>.
+        {/* El titular es la palabra que cambia: "Construye ___" con el término dibujado
+            en mercurio, y debajo la promesa fija. Centrado, porque la palabra se
+            recompone desde el centro y descentrarla rompe el gesto. */}
+        <h1 className="hero-anim mx-auto max-w-[20ch] text-center font-display text-[clamp(2.4rem,5.4vw,4.9rem)] font-normal leading-[1.02] tracking-[-0.02em] text-marfil">
+          Construye
         </h1>
 
-        <p className="hero-anim mt-5 flex max-w-[56ch] flex-wrap items-baseline gap-x-2 text-[16px] leading-relaxed text-secundario">
-          <span>Podemos construir</span>
+        <div className="hero-anim mx-auto w-full max-w-[22ch]">
           <PalabraMercurio />
+        </div>
+
+        <p className="hero-anim mx-auto mt-2 max-w-[24ch] text-center font-display text-[clamp(1.5rem,3vw,2.6rem)] font-normal leading-[1.1] tracking-[-0.015em] text-marfil">
+          IA que <span className="text-azul">opera negocios reales</span>.
         </p>
       </div>
 
