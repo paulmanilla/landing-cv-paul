@@ -122,7 +122,9 @@ export const DESTACADOS: ProyectoDestacado[] = [
       { icono: 'ia', texto: 'Recomendaciones del director IA' },
       { icono: 'local', texto: '100% local, nada sale' },
     ],
-    media: { tipo: 'video', src: `${M}/motor/showcase.mp4`, poster: `${M}/motor/resumen.jpg` },
+    // El poster sale del propio showcase (primer segundo), para que la imagen fija
+    // y el arranque del video coincidan y no haya salto al empezar a reproducir.
+    media: { tipo: 'video', src: `${M}/motor/showcase.mp4`, poster: `${M}/motor/showcase.jpg` },
     etiqueta: 'Propio · nuevo',
   },
   {
