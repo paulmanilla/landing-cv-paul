@@ -220,10 +220,50 @@ export const DESTACADOS: ProyectoDestacado[] = [
       { icono: 'musica', texto: 'Dirección de arte, motion y sonido' },
       { icono: 'publicar', texto: 'Scroll cinemático inmersivo' },
     ],
-    // Hero real del sitio (grabado del proyecto Casa Bufo), no un asset suelto
+    // Hero real del sitio (grabado del proyecto Casa Bufo), no un asset suelto.
+    // Dura 7.6 s a propósito: el corte anterior (6.5 s) terminaba justo ANTES de que
+    // apareciera el venado, que es el remate de la pieza.
     media: { tipo: 'video', src: `${M}/kuranderos/wirikuta-hero.mp4`, poster: `${M}/kuranderos/wirikuta-hero.jpg` },
     etiqueta: 'Propio',
     // enlace: pendiente de la URL en vivo de Wirikuta
+  },
+  {
+    id: 'seguros',
+    nombre: 'paulmanilla.com',
+    tagline: 'Mi negocio de seguros, operado por software',
+    descripcion:
+      'Landing, cotizadores y CRM del negocio con el que vivo: el visitante sube su tarjeta de circulación y un worker cotiza en el portal de la aseguradora sin que yo intervenga.',
+    capacidades: [
+      { icono: 'documento', texto: 'Lee tu tarjeta de circulación con IA' },
+      { icono: 'ia', texto: 'Cotiza sola en el portal de GNP' },
+      { icono: 'agenda', texto: 'Manda la póliza y da seguimiento' },
+      { icono: 'medidor', texto: '11 herramientas para asesores' },
+    ],
+    stack: ['Next.js', 'Playwright', 'Claude Vision'],
+    media: { tipo: 'video', src: `${M}/seguros/hero-monstruo.mp4`, poster: `${M}/seguros/hero-monstruo.jpg` },
+    // El producto ES la app: el teléfono va pasando por los cotizadores reales
+    mockup: {
+      tipo: 'telefono',
+      src: `${M}/seguros/cotizador-app.mp4`,
+      poster: `${M}/seguros/cotizador-app.jpg`,
+    },
+    etiqueta: 'Propio · en producción',
+    enlace: 'https://www.paulmanilla.com',
+  },
+  {
+    id: 'kuranderos',
+    nombre: 'Kuranderos',
+    tagline: 'Tienda cinematográfica de medicina ancestral',
+    descripcion:
+      'Sitio editorial de cacao ceremonial y medicina del desierto, montado como club privado: todos ven la historia, pero el catálogo se desbloquea al registrarse.',
+    capacidades: [
+      { icono: 'publicar', texto: 'Scroll cinemático con GSAP' },
+      { icono: 'escudo', texto: 'Catálogo tras registro (club privado)' },
+      { icono: 'dinero', texto: 'Pago dividido: SPEI y tarjeta' },
+    ],
+    stack: ['Next.js 15', 'React 19', 'GSAP'],
+    media: { tipo: 'video', src: `${M}/kuranderos/hongos-scroll.mp4`, poster: `${M}/kuranderos/hongos-scroll.jpg` },
+    etiqueta: 'Propio',
   },
 ];
 
