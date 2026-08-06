@@ -4,7 +4,8 @@ import { abrirGaleria } from '../lib/galeria-route';
 import { linkWhatsApp } from '../lib/motion';
 import { BotonIconoEnergia, IconoWA } from '../lib/ui';
 import HeroArco from './HeroArco';
-import PalabraMercurio from './PalabraMercurio';
+import CampoEnergia from './CampoEnergia';
+import PalabraApilada from './PalabraApilada';
 
 /**
  * Portada v3 (2026-08-03): fondo blanco, sin video, sin pin y sin scrub.
@@ -44,24 +45,27 @@ export default function Hero() {
       id="top"
       className="relative flex h-[94svh] min-h-[560px] flex-col justify-center overflow-hidden bg-white pt-16"
     >
-      <div className="contenedor relative z-10 pb-[30vh]">
+      {/* La luz va DETRÁS de todo (z-0) y no recibe puntero: los botones y el arco
+          siguen siendo lo clicable. */}
+      <CampoEnergia />
+
+      <div className="contenedor relative z-10 pb-[26vh]">
         <p className="hero-anim mb-5 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-azul600">
           AI &amp; Automation Engineer · Zapopan, MX
         </p>
 
-        {/* El titular es la palabra que cambia: "Construye ___" con el término dibujado
-            en mercurio, y debajo la promesa fija. Centrado, porque la palabra se
-            recompone desde el centro y descentrarla rompe el gesto. */}
-        <h1 className="hero-anim mx-auto max-w-[20ch] text-center font-display text-[clamp(2.4rem,5.4vw,4.9rem)] font-normal leading-[1.02] tracking-[-0.02em] text-marfil">
-          Construye
+        {/* "Construye tus ___": el sustantivo rueda en una columna donde asoman las
+            palabras vecinas. `items-center` y no `items-baseline` a propósito — la
+            columna recorta con overflow, y la línea base de una caja recortada es su
+            borde inferior, así que alinear por base dispararía el resto del titular
+            hacia arriba. */}
+        <h1 className="hero-anim mx-auto flex max-w-[22ch] flex-wrap items-center justify-center gap-x-[0.26em] font-display text-[clamp(2.2rem,5.6vw,5rem)] font-normal leading-[1.02] tracking-[-0.02em] text-marfil">
+          <span>Construye tus</span>
+          <PalabraApilada />
         </h1>
 
-        <div className="hero-anim mx-auto w-full max-w-[22ch]">
-          <PalabraMercurio />
-        </div>
-
-        <p className="hero-anim mx-auto mt-2 max-w-[24ch] text-center font-display text-[clamp(1.5rem,3vw,2.6rem)] font-normal leading-[1.1] tracking-[-0.015em] text-marfil">
-          IA que <span className="text-azul">opera negocios reales</span>.
+        <p className="hero-anim mx-auto mt-1 max-w-[46ch] text-center font-display text-[clamp(1rem,2.1vw,1.7rem)] font-normal leading-[1.25] tracking-[-0.01em] text-secundario">
+          Inteligencia Artificial para negocios reales.
         </p>
       </div>
 

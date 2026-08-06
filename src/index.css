@@ -120,3 +120,74 @@ body::before {
     animation: none;
   }
 }
+
+/* ── Campo de energía del hero (CampoEnergia.tsx) ───────────────────────────
+   Las auroras son el halo grande; las partículas del canvas van encima. Van en
+   CSS a propósito: un `blur(90px)` sobre un gradiente lo resuelve el compositor
+   en la GPU, mientras que repintar ese mismo halo en canvas cada frame es de lo
+   más caro que hay. La máscara de abajo las apaga antes de llegar al arco de la
+   galería — si no, la luz compite con las miniaturas. */
+.campo-energia {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 88%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 88%);
+}
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+  pointer-events: none;
+}
+/* Opacidades bajas a propósito: el sistema de diseño es BLANCO dominante con azul
+   de acento. Al 0.3 la luz teñía de lavanda todo el hero y el blanco se perdía. */
+.aurora-1 {
+  left: -8%;
+  top: -16%;
+  width: 42vw;
+  height: 42vw;
+  background: radial-gradient(circle, rgba(0, 87, 255, 0.15), rgba(0, 87, 255, 0) 68%);
+  animation: derivar-a 26s ease-in-out infinite alternate;
+}
+.aurora-2 {
+  right: -12%;
+  top: -8%;
+  width: 36vw;
+  height: 36vw;
+  background: radial-gradient(circle, rgba(107, 77, 255, 0.12), rgba(107, 77, 255, 0) 68%);
+  animation: derivar-b 31s ease-in-out infinite alternate;
+}
+.aurora-3 {
+  left: 34%;
+  top: 26%;
+  width: 38vw;
+  height: 30vw;
+  background: radial-gradient(circle, rgba(0, 168, 255, 0.1), rgba(0, 168, 255, 0) 70%);
+  animation: derivar-c 38s ease-in-out infinite alternate;
+}
+@keyframes derivar-a {
+  to {
+    transform: translate3d(14vw, 7vh, 0) scale(1.16);
+  }
+}
+@keyframes derivar-b {
+  to {
+    transform: translate3d(-11vw, 10vh, 0) scale(1.22);
+  }
+}
+@keyframes derivar-c {
+  to {
+    transform: translate3d(-9vw, -6vh, 0) scale(0.86);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora {
+    animation: none;
+  }
+}
+
+/* Ventana de la columna de palabras (PalabraApilada.tsx): las vecinas se apagan
+   contra el borde en vez de cortarse en seco. */
+.palabra-apilada {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 33%, #000 67%, transparent 96%);
+  mask-image: linear-gradient(to bottom, transparent 4%, #000 33%, #000 67%, transparent 96%);
+}
