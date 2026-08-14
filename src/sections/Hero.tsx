@@ -80,7 +80,7 @@ export default function Hero() {
             </svg>
           </BotonIconoEnergia>
 
-          <BotonIconoEnergia href="/Paul_Manilla_CV.pdf" etiqueta="CV" titulo="Descargar mi CV" descarga>
+          <BotonIconoEnergia href="/Paul_Manilla_CV_IA_Oracle.pdf" etiqueta="CV" titulo="Descargar mi CV" descarga>
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" />
             </svg>

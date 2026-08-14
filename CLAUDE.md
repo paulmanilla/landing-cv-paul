@@ -15,6 +15,14 @@ Landing CV / portafolio de Paul Manilla ("Construyo sistemas de IA que operan ne
 
 No hay tests ni linter configurados.
 
+## Handoff obligatorio
+
+Antes de modificar este proyecto, lee `HANDOFF.md` si existe y revisa `git diff --stat`.
+El handoff es la bitacora de cambios entre arneses. No reviertas cambios de otro
+arnes sin entenderlos y sin consultar a Paul cuando haya duda.
+
+Lee tambien `AGENTS.md` si existe para las reglas compartidas con Codex.
+
 ## Arquitectura
 
 - **`src/App.tsx`** — raíz: inicializa Lenis una sola vez (`initSmoothScroll`), monta las secciones en orden (Nav, Hero, Stats, QueHago, Proyectos, Metodo, Finale, AsistenteRobot) y aplica el scramble global a los `.kicker`. El efecto del padre corre después de los pines de las secciones (hijo → padre), y de eso depende que ScrollTrigger calcule bien los offsets.
