@@ -59,7 +59,7 @@ const INTENTS: Intent[] = [
   {
     claves: /(quien|quién|paul|experiencia|trayectoria|obra|ingenier|estudio|confiar)/,
     respuesta:
-      'Paul es ingeniero civil (CUCEI) con más de 10 años dirigiendo obra —incluida una torre de 63 departamentos— y desde 2018 construye soluciones con IA. Su ventaja: cerrar la distancia entre lo que la IA promete y lo que un negocio necesita.',
+      'Paul es ingeniero civil (CUCEI) con más de 10 años dirigiendo obra —incluida una torre de 63 departamentos— y usa IA desde 2023; desde 2026 construye a diario con agentes de IA. Su ventaja: cerrar la distancia entre lo que la IA promete y lo que un negocio necesita.',
   },
   {
     claves: /(proyecto|portafolio|ejemplo|que has hecho|qué has hecho|muestra|caso)/,
