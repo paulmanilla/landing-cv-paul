@@ -17,3 +17,5 @@
 
 Antes de entregar cambios de interfaz, ejecuta `npm run build` y `npx tsc --noEmit`.
 No publiques ni despliegues sin autorizacion explicita de Paul.
+
+> Sin Claude: rige la constitución `C:\Users\Paul Manilla\Documents\IA bots\AGENTS.md` (ver su sección «Si trabajas sin Claude» y `_PORTABLE\`).
